@@ -7,66 +7,89 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{
-  --bg:#0f172a; --panel:#111c33; --card:#16233f; --ink:#e8eefc; --muted:#9fb0cc;
-  --line:#24344f; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
-  --chip:#1d2c4a;
+  --bg:#f2f4f8; --panel:#ffffff; --card:#ffffff; --ink:#1a2232; --muted:#4a5568;
+  --line:#c2d9d6; --accent:#0E9E92; --ok:#1b7a3e; --warn:#E65100; --bad:#C8102E;
+  --chip:#e6f7f5; --head:#0a5f59; --head2:#0E9E92; --alt:#eef7f6; --dim:#6b7a8d;
 }
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.55 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:var(--accent)}
-header{background:linear-gradient(135deg,#0c1425,#16264a);border-bottom:1px solid var(--line);padding:26px 20px 0}
+a{color:#0A7A70}
+header{background:linear-gradient(135deg,#08423e,#0a5f59 55%,#0E9E92);border-bottom:3px solid var(--bad);padding:26px 20px 0}
 .wrap{max-width:1180px;margin:0 auto}
-h1{font-size:24px;margin:.2em 0 .1em}
-.sub{color:var(--muted);font-size:13.5px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;font-size:12.5px;color:var(--muted)}
-.meta span{background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:3px 11px}
+h1{font-size:24px;margin:.2em 0 .1em;color:#fff}
+.sub{color:#cfe9e6;font-size:13.5px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{flex:0 0 auto}
+.brand-word{line-height:1.1}
+.brand-word .b1{font-size:11px;letter-spacing:.32em;color:#cfe9e6}
+.brand-word .b2{font-size:26px;font-weight:800;letter-spacing:.06em;color:#fff}
+.brand-word .b3{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.35em;color:#fff}
+.brand-word .b3::before,.brand-word .b3::after{content:"";height:2px;width:34px;background:var(--bad)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;font-size:12.5px;color:#cfe9e6}
+.meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 11px}
+.meta a{color:#fff}
 nav.tabs{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
-nav.tabs button{background:transparent;border:1px solid var(--line);border-bottom:none;color:var(--muted);
+nav.tabs button{background:transparent;border:1px solid rgba(255,255,255,.3);border-bottom:none;color:#cfe9e6;
   padding:10px 18px;border-radius:10px 10px 0 0;cursor:pointer;font-size:14px}
-nav.tabs button.active{background:var(--panel);color:var(--ink);font-weight:600;border-color:#2c4066}
-section.tab{display:none;background:var(--panel);border:1px solid #2c4066;border-radius:0 12px 12px 12px;margin-bottom:26px;padding:22px}
+nav.tabs button.active{background:var(--panel);color:var(--ink);font-weight:600;border-color:var(--line)}
+section.tab{display:none;background:var(--panel);border:1px solid var(--line);border-radius:0 12px 12px 12px;margin-bottom:26px;padding:22px;box-shadow:0 6px 18px rgba(10,95,89,.08)}
 section.tab.active{display:block}
-h2{font-size:19px;margin:.2em 0 .3em}
-h3{font-size:16px;margin:1.4em 0 .4em;color:#cfe3ff}
+h2{font-size:19px;margin:.2em 0 .3em;color:#0a5f59}
+h3{font-size:16px;margin:1.4em 0 .4em;color:#0a5f59}
 p.lead{color:var(--muted);margin:.2em 0 1em}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.card .v{font-size:22px;font-weight:700;margin:2px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(10,95,89,.06)}
+.card .k{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
+.card .v{font-size:22px;font-weight:700;margin:2px 0;color:#0a5f59}
 .card .d{font-size:11.5px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;background:#0e1a30;border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;background:#fff;border-radius:10px;overflow:hidden}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#1a2b4c;color:#cfe3ff;font-weight:600}
-tr:nth-child(even) td{background:#12203a}
+th{background:#0E9E92;color:#fff;font-weight:600}
+tr:nth-child(even) td{background:var(--alt)}
 td.num,th.num{text-align:right}
 .badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:600}
-.b-ok{background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
-.b-bad{background:rgba(248,113,113,.15);color:var(--bad);border:1px solid rgba(248,113,113,.4)}
-.b-warn{background:rgba(251,191,36,.15);color:var(--warn);border:1px solid rgba(251,191,36,.4)}
-.b-ref{background:rgba(56,189,248,.12);color:var(--accent);border:1px solid rgba(56,189,248,.35)}
-.note{background:#0d1a30;border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:13px;color:var(--muted)}
-.warnbox{background:rgba(251,191,36,.08);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:13px}
+.b-ok{background:#e5f5ea;color:var(--ok);border:1px solid #a7d5b5}
+.b-bad{background:#fbe9eb;color:var(--bad);border:1px solid #e8a9b0}
+.b-warn{background:#fdeee3;color:var(--warn);border:1px solid #f0bb91}
+.b-ref{background:var(--chip);color:#0A7A70;border:1px solid #9ad4ce}
+.note{background:var(--chip);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:13px;color:var(--muted)}
+.warnbox{background:#fdf1ea;border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:13px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}}
-figure{margin:12px 0;background:#0e1a30;border:1px solid var(--line);border-radius:12px;padding:12px}
+figure{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
 figcaption{font-size:12px;color:var(--muted);margin-top:6px}
-details{background:#0e1a30;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
-summary{cursor:pointer;font-weight:600;color:#cfe3ff}
+details{background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;color:#0a5f59}
 .dl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.dl a{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-decoration:none;font-size:13px}
-.dl a:hover{border-color:var(--accent)}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;padding:22px 20px 40px}
-.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:#0e1a30;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.dl a{background:#fff;border:1px solid var(--accent);color:#0A7A70;border-radius:10px;padding:8px 14px;text-decoration:none;font-size:13px}
+.dl a:hover{background:var(--accent);color:#fff}
+footer{border-top:3px solid var(--bad);background:#0a5f59;color:#cfe9e6;font-size:12.5px;padding:22px 20px 40px}
+footer a{color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
 .filters label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
-.filters select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13.5px}
+.filters select{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13.5px}
 .hypo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
 .hypo .card{border-left:4px solid var(--bad)}
-.hypo .card h4{margin:0 0 6px;font-size:15px}
+.hypo .card h4{margin:0 0 6px;font-size:15px;color:#0a5f59}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
+    <div class="brand">
+      <svg width="54" height="54" viewBox="0 0 54 54" aria-label="CANASAN">
+        <rect x="9" y="6" width="31" height="7.5" rx="1.5" fill="#7FDBDC"/>
+        <rect x="15" y="16.5" width="31" height="7.5" rx="1.5" fill="#0E9E92"/>
+        <rect x="9" y="27" width="31" height="7.5" rx="1.5" fill="#4FC3C7"/>
+        <rect x="15" y="37.5" width="31" height="7.5" rx="1.5" fill="#0A7A70"/>
+        <rect x="23.5" y="6" width="5" height="39" fill="#ffffff" opacity=".55"/>
+      </svg>
+      <div class="brand-word">
+        <div class="b1">INMOBILIARIA</div>
+        <div class="b2">CANASAN</div>
+        <div class="b3">SAC</div>
+      </div>
+    </div>
     <div class="sub">Tesis de Grado • Ingeniería de Sistemas • Universidad César Vallejo</div>
     <h1>Analítica predictiva del cierre de ventas en una inmobiliaria de Surquillo 2026</h1>
     <div class="sub">Autor: Quezada Carbajal, Jhoseph · Método: CRISP-DM · regresión (TPV y TECV) y regresión logística (cierre por operación)</div>
@@ -390,10 +413,11 @@ function badge(v) {
 function chart(id, cfg) {
   const el = document.getElementById(id);
   if (!el || typeof Chart === "undefined") return;
-  Chart.defaults.color = "#9fb0cc";
-  Chart.defaults.borderColor = "#24344f";
+  Chart.defaults.color = "#6b7a8d";
+  Chart.defaults.borderColor = "#c2d9d6";
   new Chart(el, cfg);
 }
+const PALETA = ["#0E9E92", "#4FC3C7", "#C8102E", "#E65100", "#0A7A70", "#7FDBDC"];
 
 Promise.all([
   fetch("data/datos.json").then(r => r.json()),
@@ -445,13 +469,13 @@ Promise.all([
     type: "doughnut",
     data: { labels: D.situaciones.map(s => s.situacion),
       datasets: [{ data: D.situaciones.map(s => s.documentos),
-        backgroundColor: ["#38bdf8", "#f87171", "#34d399", "#fbbf24"] }] },
+        backgroundColor: ["#0E9E92", "#C8102E", "#4FC3C7", "#E65100"] }] },
     options: { plugins: { legend: { position: "right" }, title: { display: true, text: "Documentos por situación" } } },
   });
   chart("fig-proyecto", {
     type: "bar",
     data: { labels: D.documentos_proyecto.map(p => p.proyecto),
-      datasets: [{ label: "Documentos", data: D.documentos_proyecto.map(p => p.documentos), backgroundColor: "#38bdf8" }] },
+      datasets: [{ label: "Documentos", data: D.documentos_proyecto.map(p => p.documentos), backgroundColor: "#0E9E92" }] },
     options: { plugins: { legend: { display: false }, title: { display: true, text: "Documentos por proyecto" } } },
   });
   tabla("tabla-situacion", D.situaciones.map(s => [s.situacion, s.documentos, money(s.monto)]));
@@ -460,13 +484,13 @@ Promise.all([
     type: "pie",
     data: { labels: D.crm_estado_cliente.map(e => e.categoria),
       datasets: [{ data: D.crm_estado_cliente.map(e => e.registros),
-        backgroundColor: ["#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#f87171"] }] },
+        backgroundColor: ["#0E9E92", "#4FC3C7", "#E65100", "#0A7A70", "#C8102E"] }] },
     options: { plugins: { legend: { position: "right" }, title: { display: true, text: "Estado del cliente" } } },
   });
   chart("fig-medio", {
     type: "bar",
     data: { labels: D.crm_medio.map(e => e.categoria),
-      datasets: [{ label: "Registros", data: D.crm_medio.map(e => e.registros), backgroundColor: "#34d399" }] },
+      datasets: [{ label: "Registros", data: D.crm_medio.map(e => e.registros), backgroundColor: "#4FC3C7" }] },
     options: { indexAxis: "y", plugins: { legend: { display: false }, title: { display: true, text: "Medio de captación" } } },
   });
 
@@ -498,15 +522,15 @@ Promise.all([
   chart("fig-tpv-anio", {
     type: "bar",
     data: { labels: D.tabla3_tpv_anio.map(r => r.anio),
-      datasets: [{ label: "TPV (días)", data: D.tabla3_tpv_anio.map(r => r.tpv), backgroundColor: "#38bdf8" }] },
+      datasets: [{ label: "TPV (días)", data: D.tabla3_tpv_anio.map(r => r.tpv), backgroundColor: "#0E9E92" }] },
     options: { plugins: { legend: { display: false }, title: { display: true, text: "TPV por año de separación" } } },
   });
   chart("fig-tecv-serie", {
     type: "line",
     data: { labels: D.ficha2_tecv.map(r => r.corte),
       datasets: [
-        { label: "TECV (%)", data: D.ficha2_tecv.map(r => r.tecv), borderColor: "#34d399", tension: .25 },
-        { label: "Cerradas (acum.)", data: D.ficha2_tecv.map(r => r.cerradas), borderColor: "#38bdf8", tension: .25, yAxisID: "y1" },
+        { label: "TECV (%)", data: D.ficha2_tecv.map(r => r.tecv), borderColor: "#4FC3C7", tension: .25 },
+        { label: "Cerradas (acum.)", data: D.ficha2_tecv.map(r => r.cerradas), borderColor: "#0E9E92", tension: .25, yAxisID: "y1" },
       ] },
     options: { plugins: { title: { display: true, text: "TECV y cierres acumulados (23 cortes)" } },
       scales: { y: { title: { display: true, text: "%" } }, y1: { position: "right", title: { display: true, text: "cierres" } } } },
@@ -520,13 +544,13 @@ Promise.all([
   chart("fig-shap-tecv", {
     type: "pie",
     data: { labels: C.tabla_9_shap_tecv.map(r => r[0]),
-      datasets: [{ data: C.tabla_9_shap_tecv.map(r => r[2]), backgroundColor: ["#38bdf8", "#a78bfa"] }] },
+      datasets: [{ data: C.tabla_9_shap_tecv.map(r => r[2]), backgroundColor: ["#0E9E92", "#0A7A70"] }] },
     options: { plugins: { legend: { position: "right" }, title: { display: true, text: "Aporte SHAP — TECV (%)" } } },
   });
   chart("fig-shap-clasif", {
     type: "bar",
     data: { labels: C.tabla_15_shap_clasificacion.map(r => r[0]),
-      datasets: [{ label: "Aporte (%)", data: C.tabla_15_shap_clasificacion.map(r => r[2]), backgroundColor: "#34d399" }] },
+      datasets: [{ label: "Aporte (%)", data: C.tabla_15_shap_clasificacion.map(r => r[2]), backgroundColor: "#4FC3C7" }] },
     options: { plugins: { legend: { display: false }, title: { display: true, text: "Aporte SHAP — clasificación (%)" } } },
   });
 
@@ -547,13 +571,13 @@ Promise.all([
     const tipo = document.getElementById("sel-serie").value;
     const cfg = tipo === "tpv"
       ? { type: "bar", data: { labels: datos.map(p => p.proyecto),
-          datasets: [{ label: "TPV mediano (días)", data: datos.map(p => p.tpv_mediano ?? 0), backgroundColor: "#fbbf24" }] },
+          datasets: [{ label: "TPV mediano (días)", data: datos.map(p => p.tpv_mediano ?? 0), backgroundColor: "#E65100" }] },
           options: { plugins: { legend: { display: false }, title: { display: true, text: "TPV mediano por proyecto (solo cerradas)" } } } }
       : { type: "bar", data: { labels: datos.map(p => p.proyecto),
           datasets: [
-            { label: "Cerradas", data: datos.map(p => p.cerradas), backgroundColor: "#34d399" },
-            { label: "En proceso", data: datos.map(p => p.en_proceso), backgroundColor: "#38bdf8" },
-            { label: "Anuladas", data: datos.map(p => p.anuladas), backgroundColor: "#f87171" },
+            { label: "Cerradas", data: datos.map(p => p.cerradas), backgroundColor: "#4FC3C7" },
+            { label: "En proceso", data: datos.map(p => p.en_proceso), backgroundColor: "#0E9E92" },
+            { label: "Anuladas", data: datos.map(p => p.anuladas), backgroundColor: "#C8102E" },
           ] },
           options: { plugins: { title: { display: true, text: "Operaciones por estado y proyecto" } } } };
     const el = document.getElementById("fig-proyecto-det");
