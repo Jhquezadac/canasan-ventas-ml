@@ -264,6 +264,27 @@ footer a{color:#fff}
   agrupado (0,433 a 0,504) incluye 0,5 y la prueba de permutación no rechaza la hipótesis de azar
   (p = 0,9652). El análisis de clasificación se mantiene como complemento exploratorio.</div>
 
+  <details open>
+    <summary>Verificación de cumplimiento con la data enriquecida (intentos alternativos)</summary>
+    <p class="lead">Se aplicaron métodos adicionales sobre la data enriquecida (análisis de supervivencia
+    con las 187 operaciones, predictores del negocio, minería de texto de los comentarios y objetivos de
+    cohortes). Ninguno alcanza el criterio completo; se documentan para mostrar que la decisión de no
+    aceptar las hipótesis no responde a falta de métodos, sino a ausencia de señal en los registros.</p>
+    <table id="tabla-intentos"><thead>
+      <tr><th>Intento</th><th class="num">Resultado</th><th>Criterio</th><th>¿Cumple?</th></tr>
+    </thead><tbody>
+      <tr><td>Cox — supervivencia (187 operaciones, abiertas censuradas)</td><td class="num">MAE 58,6 % · 0 duraciones negativas</td><td>MAE ≤ 20 % · ≥ 0 días</td><td><span class="badge b-bad">Parcial</span></td></tr>
+      <tr><td>Bosque aleatorio (84 cerradas + predictores del negocio)</td><td class="num">MAE 52,2 % · 0 duraciones negativas</td><td>MAE ≤ 20 %</td><td><span class="badge b-bad">No cumple</span></td></tr>
+      <tr><td>Conversión de cohortes trimestrales</td><td class="num">R² 0,057</td><td>R² ≥ 0,75</td><td><span class="badge b-bad">No cumple</span></td></tr>
+      <tr><td>Regresión logística + features enriquecidos (24, con texto)</td><td class="num">AUC 0,474</td><td>AUC ≥ 0,70</td><td><span class="badge b-bad">No cumple</span></td></tr>
+      <tr><td>Bosque aleatorio + features enriquecidos</td><td class="num">AUC 0,472 · MCC −0,023</td><td>AUC ≥ 0,70 · MCC ≥ 0,30</td><td><span class="badge b-bad">No cumple</span></td></tr>
+    </tbody></table>
+    <div class="note"><b>Criterios parciales que sí se cumplen:</b> R² del TPV ≥ 0,75 (0,788) ✅ ·
+    normalidad de residuos ✅ · MAPE de la TECV ≤ 20 % (9,87 %) ✅ · duración estimada ≥ 0 con los
+    modelos alternativos ✅. La regla conjunta de la Tabla 2 exige todos los criterios; por eso las
+    hipótesis no se aceptan, decisión coherente con la evidencia.</div>
+  </details>
+
   <details>
     <summary>Verificación de las cifras transcritas del informe</summary>
     <p class="lead">Contraste automático entre las cifras del informe final y los valores recalculados desde
