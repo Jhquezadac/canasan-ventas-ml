@@ -145,15 +145,15 @@ async function renderFicha() {
 async function renderMetricas() {
   viewEl.innerHTML = `<p class="muted">Cargando métricas…</p>`;
   const m = await api("/api/modelo");
-  const h = DATA.lr.holdout;
-  const tablaModelos = DATA.lr.tabla;
-  const importancias = DATA.lr.importancias;
+  const h = m.holdout;
+  const tablaModelos = m.tabla;
+  const importancias = m.importancias;
   const [[tn, fp], [fn, tp]] = h.matriz;
   const maxImp = Math.max(...importancias.map((f) => f.peso_pct));
   viewEl.innerHTML = `
     <div class="page-head">
       <div><h2>02 · Métricas</h2>
-        <p class="page-sub">Validación cruzada estratificada de 5 pliegues sobre ${m.n_registros} operaciones con desenlace conocido (tasa de cierre ${m.tasa_cierre}%). Demo web con <b>regresión logística</b> (AUC ${dec4(DATA.lr.holdout.auc)}), portable al navegador.</p></div>
+        <p class="page-sub">Validación cruzada estratificada de 5 × 5 sobre ${m.n_registros} registros del registro comercial de clientes 2021–2025 (base de modelado; tasa de cierre ${m.tasa_cierre}%). Análisis complementario del informe: el AUC agrupado (${dec4(m.holdout.auc)}) <b>no supera al azar</b> (prueba de permutación p = ${m.holdout.p_perm}).</p></div>
     </div>
 
     <div class="block">
@@ -170,12 +170,12 @@ async function renderMetricas() {
           </tbody>
         </table>
       </div>
-      <p class="nota">Selección del modelo activo por mayor AUC. Umbrales de predicción: ALTA ≥ 70%, MEDIA 40–69%, BAJA &lt; 40%.</p>
+      <p class="nota"><b>Advertencia:</b> el clasificador es complementario y no sustenta ninguna hipótesis del informe (Tabla 16: H1, H2 y HG no se aceptan). Selección del modelo activo por mayor AUC. Umbrales de predicción: ALTA ≥ 70%, MEDIA 40–69%, BAJA &lt; 40%.</p>
     </div>
 
     <div class="grid2">
       <div class="block">
-        <h3>Rendimiento en holdout (25%)</h3>
+        <h3>Rendimiento fuera de muestra (Tabla 12)</h3>
         <table class="data">
           <tbody>
             <tr><td>Accuracy</td><td class="num mono">${dec4(h.accuracy)}</td></tr>
@@ -187,16 +187,18 @@ async function renderMetricas() {
         </table>
         <h3 style="margin-top:22px">Matriz de confusión</h3>
         <table class="data" style="max-width:320px">
-          <thead><tr><th></th><th class="ctr">Pred. cerrada</th><th class="ctr">Pred. anulada</th></tr></thead>
+          <thead><tr><th></th><th class="ctr">Pred. cierre</th><th class="ctr">Pred. no cierre</th></tr></thead>
           <tbody>
-            <tr><td><b>Real cerrada</b></td><td class="ctr mono">${tp}</td><td class="ctr mono">${fn}</td></tr>
-            <tr><td><b>Real anulada</b></td><td class="ctr mono">${fp}</td><td class="ctr mono">${tn}</td></tr>
+            <tr><td><b>Real cierre</b></td><td class="ctr mono">${tp}</td><td class="ctr mono">${fn}</td></tr>
+            <tr><td><b>Real no cierre</b></td><td class="ctr mono">${fp}</td><td class="ctr mono">${tn}</td></tr>
           </tbody>
         </table>
       </div>
       <div class="block">
-        <h3>Curva ROC (holdout)</h3>
-        <canvas id="ch-roc" height="260"></canvas>
+        <h3>Curva ROC y significancia (Tabla 14)</h3>
+        ${h.roc && h.roc.fpr && h.roc.fpr.length
+        ? '<canvas id="ch-roc" height="260"></canvas>'
+        : `<p class="nota">IC 95 % bootstrap (2000 réplicas): ${h.ic95 || "—"}. Prueba de permutación (200 réplicas): p = ${h.p_perm ?? "—"}. El intervalo incluye 0,5: <b>no se demostró superioridad frente al azar</b>.</p>`}
         <h3 style="margin-top:22px">Factores del modelo activo</h3>
         ${importancias.map((f) => `
           <div class="bar-row">
@@ -209,7 +211,7 @@ async function renderMetricas() {
   const roc = h.roc;
   if (rocChart) { rocChart.destroy(); rocChart = null; }
   const ctx = $("#ch-roc");
-  if (ctx && window.Chart) {
+  if (ctx && window.Chart && roc && roc.fpr && roc.fpr.length) {
     const dark = isDark();
     const gridC = dark ? "#1f2937" : "#f3f4f6";
     const txtC = dark ? "#94a3b8" : "#6b7280";
@@ -310,7 +312,7 @@ async function renderPrediccion() {
   viewEl.innerHTML = `
     <div class="page-head">
       <div><h2>04 · Predicción</h2>
-        <p class="page-sub">Probabilidad de cierre de una operación con el modelo activo.</p></div>
+        <p class="page-sub">Probabilidad de cierre de una operación con el modelo activo. Esta demostración ilustra el pipeline técnico en el navegador; según el informe final, el clasificador no alcanza capacidad de discriminación superior al azar (AUC 0,469; p = 0,9652) y sus resultados no deben usarse para decidir por sí solos.</p></div>
     </div>
     <div class="block">
       <form id="form-pred">

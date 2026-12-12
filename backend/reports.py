@@ -205,7 +205,7 @@ def build_pdf(kpis: dict, meta: dict, top_pipeline: pd.DataFrame,
     ]))
     elems += [t4, Spacer(1, 10),
               Paragraph("Umbrales de clasificación: ALTA ≥ 70 % · MEDIA 40–69 % · BAJA < 40 %. "
-                        "Fuente de datos: CANASAN_2026_SIN_COLORES.xlsx (187 operaciones, 103 con resultado conocido).", body)]
+                        "Fuente de datos: CANASAN_2026_SIN_COLORES.xlsx (187 operaciones con anticipo, 2021-2026).", body)]
 
     doc.build(elems)
     return buf.getvalue()

@@ -1,0 +1,970 @@
+{
+ "generado_por": "tools/genera_datos.py",
+ "fuentes": [
+  "CANASAN_2026_SIN_COLORES.xlsx (hoja VENTAS)",
+  "CRM 2021-2026.xlsx (6 archivos)"
+ ],
+ "privacidad": "Solo agregados; sin nombres, DNI ni teléfonos.",
+ "cobertura": {
+  "ventas_filas": 949,
+  "ventas_con_fecha": 911,
+  "operaciones": 187,
+  "crm_cargados": 2356,
+  "crm_modelado": 1348
+ },
+ "embudo_tpv": {
+  "operaciones_con_anticipo": 187,
+  "cerradas": 84,
+  "excluidas_fecha_corte": 60,
+  "excluidas_duplicadas": 4,
+  "seleccionadas_tpv": 20,
+  "tpv_global": 262.15,
+  "tpv_mediana": 196.5,
+  "tpv_desv": 229.13734676872414,
+  "tpv_media_84_cerradas": 219.8
+ },
+ "tabla3_tpv_anio": [
+  {
+   "anio": 2023,
+   "operaciones": 1,
+   "tpv": 929.0
+  },
+  {
+   "anio": 2024,
+   "operaciones": 4,
+   "tpv": 497.0
+  },
+  {
+   "anio": 2025,
+   "operaciones": 12,
+   "tpv": 186.7
+  },
+  {
+   "anio": 2026,
+   "operaciones": 3,
+   "tpv": 28.7
+  }
+ ],
+ "ficha1_tpv": [
+  {
+   "n": 1,
+   "proyecto": "SANTORINI",
+   "dpto": "402",
+   "separacion": "20240707",
+   "cierre": "20250818",
+   "dias": 407,
+   "promedio_acum": 407.0
+  },
+  {
+   "n": 2,
+   "proyecto": "POSITANO",
+   "dpto": "501",
+   "separacion": "20250324",
+   "cierre": "20250829",
+   "dias": 158,
+   "promedio_acum": 282.5
+  },
+  {
+   "n": 3,
+   "proyecto": "POSITANO",
+   "dpto": "503",
+   "separacion": "20250617",
+   "cierre": "20250829",
+   "dias": 73,
+   "promedio_acum": 212.7
+  },
+  {
+   "n": 4,
+   "proyecto": "POSITANO",
+   "dpto": "403",
+   "separacion": "20250411",
+   "cierre": "20250829",
+   "dias": 140,
+   "promedio_acum": 194.5
+  },
+  {
+   "n": 5,
+   "proyecto": "POSITANO",
+   "dpto": "302",
+   "separacion": "20250722",
+   "cierre": "20250829",
+   "dias": 38,
+   "promedio_acum": 163.2
+  },
+  {
+   "n": 6,
+   "proyecto": "SANTORINI",
+   "dpto": "902",
+   "separacion": "20250210",
+   "cierre": "20251015",
+   "dias": 247,
+   "promedio_acum": 177.2
+  },
+  {
+   "n": 7,
+   "proyecto": "SANTORINI",
+   "dpto": "802",
+   "separacion": "20230408",
+   "cierre": "20251023",
+   "dias": 929,
+   "promedio_acum": 284.6
+  },
+  {
+   "n": 8,
+   "proyecto": "SANTORINI",
+   "dpto": "201",
+   "separacion": "20240326",
+   "cierre": "20251023",
+   "dias": 576,
+   "promedio_acum": 321.0
+  },
+  {
+   "n": 9,
+   "proyecto": "SANTORINI",
+   "dpto": "301",
+   "separacion": "20240504",
+   "cierre": "20251023",
+   "dias": 537,
+   "promedio_acum": 345.0
+  },
+  {
+   "n": 10,
+   "proyecto": "SANTORINI",
+   "dpto": "602",
+   "separacion": "20240716",
+   "cierre": "20251027",
+   "dias": 468,
+   "promedio_acum": 357.3
+  },
+  {
+   "n": 11,
+   "proyecto": "POSITANO",
+   "dpto": "602",
+   "separacion": "20250505",
+   "cierre": "20260202",
+   "dias": 273,
+   "promedio_acum": 349.6
+  },
+  {
+   "n": 12,
+   "proyecto": "POSITANO",
+   "dpto": "701",
+   "separacion": "20250210",
+   "cierre": "20260202",
+   "dias": 357,
+   "promedio_acum": 350.2
+  },
+  {
+   "n": 13,
+   "proyecto": "POSITANO",
+   "dpto": "101",
+   "separacion": "20260202",
+   "cierre": "20260202",
+   "dias": 0,
+   "promedio_acum": 323.3
+  },
+  {
+   "n": 14,
+   "proyecto": "POSITANO",
+   "dpto": "203",
+   "separacion": "20251015",
+   "cierre": "20260331",
+   "dias": 167,
+   "promedio_acum": 312.1
+  },
+  {
+   "n": 15,
+   "proyecto": "MARBELLA",
+   "dpto": "702",
+   "separacion": "20251111",
+   "cierre": "20260609",
+   "dias": 210,
+   "promedio_acum": 305.3
+  },
+  {
+   "n": 16,
+   "proyecto": "MARBELLA",
+   "dpto": "403",
+   "separacion": "20251025",
+   "cierre": "20260609",
+   "dias": 227,
+   "promedio_acum": 300.4
+  },
+  {
+   "n": 17,
+   "proyecto": "MARBELLA",
+   "dpto": "303",
+   "separacion": "20251208",
+   "cierre": "20260609",
+   "dias": 183,
+   "promedio_acum": 293.5
+  },
+  {
+   "n": 18,
+   "proyecto": "POSITANO",
+   "dpto": "803",
+   "separacion": "20260402",
+   "cierre": "20260609",
+   "dias": 68,
+   "promedio_acum": 281.0
+  },
+  {
+   "n": 19,
+   "proyecto": "MARBELLA",
+   "dpto": "204",
+   "separacion": "20251224",
+   "cierre": "20260609",
+   "dias": 167,
+   "promedio_acum": 275.0
+  },
+  {
+   "n": 20,
+   "proyecto": "MARBELLA",
+   "dpto": "202",
+   "separacion": "20260810",
+   "cierre": "20260828",
+   "dias": 18,
+   "promedio_acum": 262.1
+  }
+ ],
+ "ficha2_tecv": [
+  {
+   "corte": "31/03/2021",
+   "anticipos": 2,
+   "cerradas": 0,
+   "tecv": 0.0
+  },
+  {
+   "corte": "30/06/2021",
+   "anticipos": 5,
+   "cerradas": 0,
+   "tecv": 0.0
+  },
+  {
+   "corte": "30/09/2021",
+   "anticipos": 8,
+   "cerradas": 0,
+   "tecv": 0.0
+  },
+  {
+   "corte": "31/12/2021",
+   "anticipos": 14,
+   "cerradas": 2,
+   "tecv": 14.3
+  },
+  {
+   "corte": "31/03/2022",
+   "anticipos": 22,
+   "cerradas": 4,
+   "tecv": 18.2
+  },
+  {
+   "corte": "30/06/2022",
+   "anticipos": 23,
+   "cerradas": 6,
+   "tecv": 26.1
+  },
+  {
+   "corte": "30/09/2022",
+   "anticipos": 29,
+   "cerradas": 14,
+   "tecv": 48.3
+  },
+  {
+   "corte": "31/12/2022",
+   "anticipos": 34,
+   "cerradas": 16,
+   "tecv": 47.1
+  },
+  {
+   "corte": "31/03/2023",
+   "anticipos": 42,
+   "cerradas": 18,
+   "tecv": 42.9
+  },
+  {
+   "corte": "30/06/2023",
+   "anticipos": 50,
+   "cerradas": 18,
+   "tecv": 36.0
+  },
+  {
+   "corte": "30/09/2023",
+   "anticipos": 61,
+   "cerradas": 19,
+   "tecv": 31.1
+  },
+  {
+   "corte": "31/12/2023",
+   "anticipos": 68,
+   "cerradas": 26,
+   "tecv": 38.2
+  },
+  {
+   "corte": "31/03/2024",
+   "anticipos": 80,
+   "cerradas": 36,
+   "tecv": 45.0
+  },
+  {
+   "corte": "30/06/2024",
+   "anticipos": 89,
+   "cerradas": 38,
+   "tecv": 42.7
+  },
+  {
+   "corte": "30/09/2024",
+   "anticipos": 102,
+   "cerradas": 42,
+   "tecv": 41.2
+  },
+  {
+   "corte": "31/12/2024",
+   "anticipos": 111,
+   "cerradas": 44,
+   "tecv": 39.6
+  },
+  {
+   "corte": "31/03/2025",
+   "anticipos": 124,
+   "cerradas": 49,
+   "tecv": 39.5
+  },
+  {
+   "corte": "30/06/2025",
+   "anticipos": 134,
+   "cerradas": 56,
+   "tecv": 41.8
+  },
+  {
+   "corte": "30/09/2025",
+   "anticipos": 147,
+   "cerradas": 66,
+   "tecv": 44.9
+  },
+  {
+   "corte": "31/12/2025",
+   "anticipos": 161,
+   "cerradas": 72,
+   "tecv": 44.7
+  },
+  {
+   "corte": "31/03/2026",
+   "anticipos": 164,
+   "cerradas": 77,
+   "tecv": 47.0
+  },
+  {
+   "corte": "30/06/2026",
+   "anticipos": 178,
+   "cerradas": 82,
+   "tecv": 46.1
+  },
+  {
+   "corte": "08/09/2026",
+   "anticipos": 187,
+   "cerradas": 84,
+   "tecv": 44.9
+  }
+ ],
+ "situaciones": [
+  {
+   "situacion": "ANTICIPO",
+   "documentos": 679,
+   "monto": 36840205.48
+  },
+  {
+   "situacion": "ANULACION",
+   "documentos": 112,
+   "monto": -2648340.0
+  },
+  {
+   "situacion": "CANCELACION",
+   "documentos": 105,
+   "monto": 20584705.6
+  },
+  {
+   "situacion": "PENALIDAD",
+   "documentos": 15,
+   "monto": 12798.3
+  }
+ ],
+ "documentos_proyecto": [
+  {
+   "proyecto": "ROMA",
+   "documentos": 171
+  },
+  {
+   "proyecto": "SANTORINI",
+   "documentos": 165
+  },
+  {
+   "proyecto": "ESMERALDA",
+   "documentos": 143
+  },
+  {
+   "proyecto": "RUBI",
+   "documentos": 125
+  },
+  {
+   "proyecto": "POSITANO",
+   "documentos": 118
+  },
+  {
+   "proyecto": "CAPRI",
+   "documentos": 111
+  },
+  {
+   "proyecto": "MARBELLA",
+   "documentos": 78
+  }
+ ],
+ "documentos_anio": [
+  {
+   "anio": 2021,
+   "documentos": 65
+  },
+  {
+   "anio": 2022,
+   "documentos": 105
+  },
+  {
+   "anio": 2023,
+   "documentos": 141
+  },
+  {
+   "anio": 2024,
+   "documentos": 257
+  },
+  {
+   "anio": 2025,
+   "documentos": 256
+  },
+  {
+   "anio": 2026,
+   "documentos": 87
+  }
+ ],
+ "monto_anio": [
+  {
+   "anio": 2021,
+   "monto": 2222750.86
+  },
+  {
+   "anio": 2022,
+   "monto": 8049134.18
+  },
+  {
+   "anio": 2023,
+   "monto": 8631815.51
+  },
+  {
+   "anio": 2024,
+   "monto": 15568187.34
+  },
+  {
+   "anio": 2025,
+   "monto": 13781491.3
+  },
+  {
+   "anio": 2026,
+   "monto": 6535990.19
+  }
+ ],
+ "operaciones_proyecto": [
+  {
+   "proyecto": "ESMERALDA",
+   "operaciones": 31,
+   "cerradas": 11,
+   "en_proceso": 19,
+   "anuladas": 1,
+   "monto_total": 9616144.0,
+   "tpv_mediano": 210.0
+  },
+  {
+   "proyecto": "MARBELLA",
+   "operaciones": 31,
+   "cerradas": 6,
+   "en_proceso": 24,
+   "anuladas": 1,
+   "monto_total": 4691280.19,
+   "tpv_mediano": 175.0
+  },
+  {
+   "proyecto": "POSITANO",
+   "operaciones": 31,
+   "cerradas": 10,
+   "en_proceso": 17,
+   "anuladas": 4,
+   "monto_total": 6548500.0,
+   "tpv_mediano": 149.0
+  },
+  {
+   "proyecto": "ROMA",
+   "operaciones": 26,
+   "cerradas": 14,
+   "en_proceso": 7,
+   "anuladas": 5,
+   "monto_total": 7450096.0,
+   "tpv_mediano": 137.5
+  },
+  {
+   "proyecto": "CAPRI",
+   "operaciones": 24,
+   "cerradas": 12,
+   "en_proceso": 12,
+   "anuladas": 0,
+   "monto_total": 8589925.01,
+   "tpv_mediano": 118.5
+  },
+  {
+   "proyecto": "SANTORINI",
+   "operaciones": 23,
+   "cerradas": 16,
+   "en_proceso": 3,
+   "anuladas": 4,
+   "monto_total": 7941535.14,
+   "tpv_mediano": 323.5
+  },
+  {
+   "proyecto": "RUBI",
+   "operaciones": 21,
+   "cerradas": 15,
+   "en_proceso": 2,
+   "anuladas": 4,
+   "monto_total": 7780251.74,
+   "tpv_mediano": 246.0
+  }
+ ],
+ "crm_depuracion": [
+  {
+   "etapa": "Registros cargados (6 archivos, 2021-2026)",
+   "registros": 2356
+  },
+  {
+   "etapa": "Con fecha válida",
+   "registros": 2356
+  },
+  {
+   "etapa": "Fecha coherente con el año del archivo",
+   "registros": 2355
+  },
+  {
+   "etapa": "Sin duplicados",
+   "registros": 2354
+  },
+  {
+   "etapa": "Con proyecto registrado",
+   "registros": 2351
+  },
+  {
+   "etapa": "Base de modelado 2021-2025 (etiqueta homogénea)",
+   "registros": 1348
+  }
+ ],
+ "crm_por_archivo": [
+  {
+   "anio": 2021,
+   "registros": 100
+  },
+  {
+   "anio": 2022,
+   "registros": 100
+  },
+  {
+   "anio": 2023,
+   "registros": 250
+  },
+  {
+   "anio": 2024,
+   "registros": 98
+  },
+  {
+   "anio": 2025,
+   "registros": 800
+  },
+  {
+   "anio": 2026,
+   "registros": 1008
+  }
+ ],
+ "crm_por_mes": [
+  {
+   "mes": "2021-01",
+   "registros": 9
+  },
+  {
+   "mes": "2021-02",
+   "registros": 5
+  },
+  {
+   "mes": "2021-03",
+   "registros": 8
+  },
+  {
+   "mes": "2021-04",
+   "registros": 11
+  },
+  {
+   "mes": "2021-05",
+   "registros": 9
+  },
+  {
+   "mes": "2021-06",
+   "registros": 10
+  },
+  {
+   "mes": "2021-07",
+   "registros": 5
+  },
+  {
+   "mes": "2021-08",
+   "registros": 7
+  },
+  {
+   "mes": "2021-09",
+   "registros": 13
+  },
+  {
+   "mes": "2021-10",
+   "registros": 14
+  },
+  {
+   "mes": "2021-11",
+   "registros": 5
+  },
+  {
+   "mes": "2021-12",
+   "registros": 4
+  },
+  {
+   "mes": "2022-01",
+   "registros": 6
+  },
+  {
+   "mes": "2022-02",
+   "registros": 11
+  },
+  {
+   "mes": "2022-03",
+   "registros": 10
+  },
+  {
+   "mes": "2022-04",
+   "registros": 5
+  },
+  {
+   "mes": "2022-05",
+   "registros": 12
+  },
+  {
+   "mes": "2022-06",
+   "registros": 10
+  },
+  {
+   "mes": "2022-07",
+   "registros": 5
+  },
+  {
+   "mes": "2022-08",
+   "registros": 7
+  },
+  {
+   "mes": "2022-09",
+   "registros": 10
+  },
+  {
+   "mes": "2022-10",
+   "registros": 11
+  },
+  {
+   "mes": "2022-11",
+   "registros": 6
+  },
+  {
+   "mes": "2022-12",
+   "registros": 7
+  },
+  {
+   "mes": "2023-01",
+   "registros": 18
+  },
+  {
+   "mes": "2023-02",
+   "registros": 17
+  },
+  {
+   "mes": "2023-03",
+   "registros": 16
+  },
+  {
+   "mes": "2023-04",
+   "registros": 20
+  },
+  {
+   "mes": "2023-05",
+   "registros": 16
+  },
+  {
+   "mes": "2023-06",
+   "registros": 31
+  },
+  {
+   "mes": "2023-07",
+   "registros": 27
+  },
+  {
+   "mes": "2023-08",
+   "registros": 25
+  },
+  {
+   "mes": "2023-09",
+   "registros": 20
+  },
+  {
+   "mes": "2023-10",
+   "registros": 16
+  },
+  {
+   "mes": "2023-11",
+   "registros": 19
+  },
+  {
+   "mes": "2023-12",
+   "registros": 26
+  },
+  {
+   "mes": "2024-01",
+   "registros": 9
+  },
+  {
+   "mes": "2024-02",
+   "registros": 8
+  },
+  {
+   "mes": "2024-03",
+   "registros": 7
+  },
+  {
+   "mes": "2024-04",
+   "registros": 6
+  },
+  {
+   "mes": "2024-05",
+   "registros": 8
+  },
+  {
+   "mes": "2024-06",
+   "registros": 7
+  },
+  {
+   "mes": "2024-07",
+   "registros": 9
+  },
+  {
+   "mes": "2024-08",
+   "registros": 9
+  },
+  {
+   "mes": "2024-09",
+   "registros": 8
+  },
+  {
+   "mes": "2024-10",
+   "registros": 10
+  },
+  {
+   "mes": "2024-11",
+   "registros": 8
+  },
+  {
+   "mes": "2024-12",
+   "registros": 9
+  },
+  {
+   "mes": "2025-01",
+   "registros": 71
+  },
+  {
+   "mes": "2025-02",
+   "registros": 46
+  },
+  {
+   "mes": "2025-03",
+   "registros": 75
+  },
+  {
+   "mes": "2025-04",
+   "registros": 65
+  },
+  {
+   "mes": "2025-05",
+   "registros": 76
+  },
+  {
+   "mes": "2025-06",
+   "registros": 55
+  },
+  {
+   "mes": "2025-07",
+   "registros": 67
+  },
+  {
+   "mes": "2025-08",
+   "registros": 68
+  },
+  {
+   "mes": "2025-09",
+   "registros": 48
+  },
+  {
+   "mes": "2025-10",
+   "registros": 96
+  },
+  {
+   "mes": "2025-11",
+   "registros": 60
+  },
+  {
+   "mes": "2025-12",
+   "registros": 73
+  },
+  {
+   "mes": "2026-02",
+   "registros": 50
+  },
+  {
+   "mes": "2026-03",
+   "registros": 193
+  },
+  {
+   "mes": "2026-04",
+   "registros": 147
+  },
+  {
+   "mes": "2026-05",
+   "registros": 88
+  },
+  {
+   "mes": "2026-06",
+   "registros": 114
+  },
+  {
+   "mes": "2026-07",
+   "registros": 162
+  },
+  {
+   "mes": "2026-08",
+   "registros": 178
+  },
+  {
+   "mes": "2026-09",
+   "registros": 75
+  }
+ ],
+ "crm_estado_cliente": [
+  {
+   "categoria": "Sin datos",
+   "registros": 621
+  },
+  {
+   "categoria": "Visita programada/realizada",
+   "registros": 489
+  },
+  {
+   "categoria": "Sin respuesta",
+   "registros": 396
+  },
+  {
+   "categoria": "Desistio",
+   "registros": 343
+  },
+  {
+   "categoria": "Evaluando",
+   "registros": 334
+  },
+  {
+   "categoria": "Info enviada / Recontactar",
+   "registros": 87
+  },
+  {
+   "categoria": "Otros",
+   "registros": 51
+  },
+  {
+   "categoria": "No interesado / Descartado",
+   "registros": 9
+  },
+  {
+   "categoria": "Interesado",
+   "registros": 8
+  },
+  {
+   "categoria": "En proceso / Venta",
+   "registros": 8
+  },
+  {
+   "categoria": "En evaluación bancaria",
+   "registros": 5
+  }
+ ],
+ "crm_medio": [
+  {
+   "categoria": "LEAD ",
+   "registros": 650
+  },
+  {
+   "categoria": "PASO POR LA ZONA",
+   "registros": 486
+  },
+  {
+   "categoria": "NEXO",
+   "registros": 251
+  },
+  {
+   "categoria": "WHATSAPP",
+   "registros": 217
+  },
+  {
+   "categoria": "REFERIDO",
+   "registros": 217
+  },
+  {
+   "categoria": "FACEBOOK",
+   "registros": 215
+  },
+  {
+   "categoria": "INSTAGRAM",
+   "registros": 215
+  },
+  {
+   "categoria": "LEAD",
+   "registros": 35
+  },
+  {
+   "categoria": "FERIA NEXO",
+   "registros": 25
+  },
+  {
+   "categoria": "LLAMADA",
+   "registros": 20
+  },
+  {
+   "categoria": "FACEBOOK / INSTAGRAM",
+   "registros": 14
+  },
+  {
+   "categoria": " LEAD",
+   "registros": 4
+  },
+  {
+   "categoria": "Sin datos",
+   "registros": 2
+  }
+ ],
+ "crm_etiquetas": {
+  "cierre": 350,
+  "no_cierre": 998,
+  "prevalencia": 25.96
+ }
+}
