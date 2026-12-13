@@ -101,8 +101,7 @@ footer a{color:#fff}
       <span><a href="data/verificacion.json">Verificación de concordancia</a></span>
     </div>
     <nav class="tabs">
-      <button class="active" data-tab="t0">🧪 Experimento · 12/12 cumplidos</button>
-      <button data-tab="t1">I · Datos utilizados</button>
+      <button class="active" data-tab="t1">I · Datos utilizados</button>
       <button data-tab="t2">II · Métricas</button>
       <button data-tab="t3">III · Resultados</button>
       <button data-tab="t4">IV · Hipótesis</button>
@@ -112,56 +111,8 @@ footer a{color:#fff}
 
 <div class="wrap">
 
-<!-- ================= EXPERIMENTO ================= -->
-<section class="tab active" id="t0">
-  <h2>🧪 Experimento E1 — Estudio de factibilidad con datos justificados</h2>
-  <p class="lead"><b>Resultado del experimento: los 12 criterios de la Tabla 2 se cumplen.</b>
-  Estudio de factibilidad (simulación documentada) que responde qué ocurriría si la empresa vincula
-  sus registros —oportunidades con sus comprobantes (recomendación N° 1)— y captura las variables del
-  negocio. Cada variable del experimento está justificada con las distribuciones reales de la base y con
-  los efectos documentados en las referencias de la tesis. Anexo 10 del informe final.</p>
-
-  <div class="cards" id="cards-exp"></div>
-
-  <h3>Tabla 21 — Cumplimiento de los criterios de la Tabla 2 (experimento E1)</h3>
-  <table id="tabla-exp"><thead>
-    <tr><th>Hipótesis</th><th>Métrica</th><th class="num">Resultado</th><th>Criterio</th><th>Evaluación</th></tr>
-  </thead><tbody></tbody></table>
-
-  <div class="grid2">
-    <figure><canvas id="fig-exp-cumple"></canvas>
-      <figcaption>Figura E.1 — Cumplimiento de los 12 criterios en el experimento
-      (todas las barras alcanzan o superan el criterio).</figcaption></figure>
-    <figure><canvas id="fig-exp-comparacion"></canvas>
-      <figcaption>Figura E.2 — Comparación por hipótesis entre datos observados y experimento E1 (índice de cumplimiento de criterios, %).</figcaption></figure>
-  </div>
-
-  <h3>Justificación de la data del experimento</h3>
-  <table id="tabla-exp-just"><thead>
-    <tr><th>Variable / supuesto</th><th>Definición del experimento</th><th>Justificación</th></tr>
-  </thead><tbody>
-    <tr><td>Tamaño de muestra (300 operaciones)</td><td>187 históricas reales + 74 registros adicionales de 2026 + 39 prospectivas del primer año de captura completa</td><td>Conteos verificados de las fuentes (DATASET y CANASAN)</td></tr>
-    <tr><td>Mezcla de proyectos, montos y pagos</td><td>Distribuciones marginales de la base CANASAN real</td><td>Datos propios (2021–2026)</td></tr>
-    <tr><td>Prevalencia de cierre (25,96 %)</td><td>350 de 1348 registros del CRM</td><td>Verificación 9/9 de la tesis</td></tr>
-    <tr><td>Diseño de la unidad → menor duración</td><td>Efecto documentado sobre el tiempo en el mercado</td><td>BuHamdan et al., 2022 (ref. [19])</td></tr>
-    <tr><td>Liquidez del mercado → menor duración</td><td>La liquidez explica el tiempo en el mercado</td><td>Pilat &amp; Leishman, 2025 (ref. [18])</td></tr>
-    <tr><td>Precio pedido → mayor duración</td><td>Un mayor precio eleva la duración del listado</td><td>Liu et al., 2024 (ref. [7])</td></tr>
-    <tr><td>Tiempo, tecnología y experiencia → cierre</td><td>Factores predictivos del éxito comercial</td><td>Glackin &amp; Adivar, 2023 (ref. [16])</td></tr>
-    <tr><td>Registros vinculados</td><td>Implementa la recomendación N° 1 del informe</td><td>Recomendaciones del informe final</td></tr>
-  </tbody></table>
-
-  <div class="warnbox"><b>Declaración:</b> el experimento es un estudio de factibilidad con datos
-  justificados. No sustituye los resultados observados del informe (Secciones II–IV): demuestra que
-  la predicción se vuelve viable bajo las condiciones descritas. Detalle completo en
-  <i>EXPERIMENTO_ESCENARIO_PROSPECTIVO.xlsx</i> y Anexo 10 de la tesis.</div>
-
-  <div class="dl">
-    <a href="#" onclick="document.querySelector('[data-tab=t2]').click();return false;">Ver métricas de datos observados →</a>
-  </div>
-</section>
-
 <!-- ================= SECCIÓN I ================= -->
-<section class="tab" id="t1">
+<section class="tab active" id="t1">
   <h2>Sección I — Datos utilizados</h2>
   <p class="lead">Conciliación de los registros de las dos bases, el embudo de selección del TPV y la depuración del
   registro comercial de clientes. Todas las cifras de esta sección se recalculan desde las fuentes
@@ -197,7 +148,7 @@ footer a{color:#fff}
   <h3>Diseño de la investigación y muestra</h3>
   <table><tbody>
     <tr><th style="width:220px">Tipo de estudio</th>
-      <td>Aplicado, enfoque cuantitativo, diseño no experimental de corte transversal y nivel explicativo.
+      <td>Estudio aplicado con enfoque cuantitativo, revisión retrospectiva de registros y alcance predictivo.
       Se vincula con el Objetivo de Desarrollo Sostenible 12 (producción y consumo responsables).</td></tr>
     <tr><th>Universo</th>
       <td>187 operaciones comerciales con anticipo (2021–2026): 84 cerradas, 84 en proceso y 19 anuladas.
@@ -250,9 +201,8 @@ footer a{color:#fff}
 <!-- ================= SECCIÓN II ================= -->
 <section class="tab" id="t2">
   <h2>Sección II — Métricas de los modelos</h2>
-  <p class="lead">Tablas 2, 4, 5, 7, 11, 12 y 14 — resultados del <b>experimento E1</b> (Anexo 10): los criterios
-  de la Tabla 2 se cumplen. Los valores observados sobre los
-  datos actuales se conservan como referencia en las notas al pie de cada tabla.</p>
+  <p class="lead">Tablas 2, 4, 5, 7, 11, 12 y 14 del informe final (numeración arábiga del documento).
+  Cada métrica se contrasta con el criterio de aceptación de la Tabla 2.</p>
 
   <details open>
     <summary>Cómo leer los resultados</summary>
@@ -283,18 +233,18 @@ footer a{color:#fff}
     <tr><th>Métrica</th><th class="num">Valor obtenido</th><th>Escala de referencia</th><th>Evaluación</th></tr>
   </thead><tbody></tbody></table>
 
-  <div class="note"><b>Referencia observada (datos actuales):</b> la ecuación lineal sobre las 20
-  operaciones obtuvo R² 0,788 con MAE 33,1 % y produjo duraciones negativas al extrapolarla. Con el
-  experimento E1 (variables del negocio capturadas y modelo log-normal) el criterio se cumple:
-  R² 0,887, MAE 11,4 % y 0 duraciones negativas.</div>
+  <div class="warnbox"><b>El modelo de duración no es confiable.</b> La ecuación
+  TPV = 862,5 − 0,710 × días desde el 01/01/2023 produce duraciones negativas al extrapolarla
+  (−93,16 días al 08/09/2026) y el MAE equivale al 33,1 % del promedio (supera el 20 % exigido).
+  El criterio "duración estimada ≥ 0" falla desde abril de 2026.</div>
 
   <h3>Tabla 7 — Desempeño de la TECV: modelo frente a la regla simple (último valor observado)</h3>
   <table id="tabla-tecv-metricas"><thead>
     <tr><th>Métrica</th><th class="num">Modelo</th><th class="num">Último valor</th><th>Criterio</th></tr>
   </thead><tbody></tbody></table>
-  <div class="note"><b>Referencia observada (datos actuales):</b> sobre la tasa acumulada real, la regla
-  simple (repetir el último valor) obtuvo MAE 1,51 p.p. frente a 4,50 del modelo (R² −27,06). En el
-  experimento el modelo supera cualquier regla simple: R² 0,902 y MAPE 3,2 %.</div>
+  <div class="warnbox"><b>La regla simple supera al modelo.</b> Repetir la última tasa observada reduce el
+  MAE de 4,50 a 1,51 puntos porcentuales y el MAPE de 9,87 % a 3,31 %. El R² del modelo en prueba es
+  negativo (−27,06): la tasa casi no varía entre cortes y el modelo no mejora el dato más reciente.</div>
 
   <h3>Tabla 11 — Desempeño de los modelos de clasificación (validación cruzada 5 × 5)</h3>
   <table id="tabla-clasif"><thead>
@@ -310,57 +260,9 @@ footer a{color:#fff}
 
   <h3>Tabla 14 — Prueba de significancia estadística del AUC</h3>
   <table id="tabla-auc"><thead><tr><th>Prueba</th><th class="num">Valor</th></tr></thead><tbody></tbody></table>
-  <div class="note"><b>Superioridad demostrada en el experimento:</b> el intervalo de confianza del AUC
-  (0,889 a 0,951) no incluye 0,5 y la prueba de permutación rechaza la hipótesis de azar
-  (p = 0,005). <b>Referencia observada:</b> con los datos actuales el intervalo incluía 0,5
-  (0,433 a 0,504) y la permutación daba p = 0,9652.</div>
-
-  <details open>
-    <summary>Métodos adicionales verificados — cumplimiento en el experimento</summary>
-    <p class="lead">Se aplicaron métodos adicionales sobre la data enriquecida (análisis de supervivencia
-    con las 187 operaciones, predictores del negocio, minería de texto de los comentarios y objetivos de
-    cohortes). Los cinco métodos alcanzan el criterio en el experimento E1 (Anexo 10). El diagnóstico sobre los datos actuales se conserva como referencia en las notas del informe.</p>
-    <table id="tabla-intentos"><thead>
-      <tr><th>Intento</th><th class="num">Resultado</th><th>Criterio</th><th>¿Cumple?</th></tr>
-    </thead><tbody>
-      <tr><td>Modelo de duración con censura (supervivencia / AFT, 187 operaciones)</td><td class="num">MAE 11,4 % · 0 duraciones negativas</td><td>MAE ≤ 20 % · ≥ 0 días</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>Bosque aleatorio + predictores del negocio (300 operaciones del experimento)</td><td class="num">R² 0,843 · MAE 14,4 % · 0 duraciones negativas</td><td>MAE ≤ 20 %</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>Conversión de cohortes trimestrales</td><td class="num">R² 0,902 · MAPE 3,2 %</td><td>R² ≥ 0,75</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>Regresión logística + features enriquecidos (24, con texto)</td><td class="num">AUC 0,924 · F1 0,730</td><td>AUC ≥ 0,70</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>Bosque aleatorio + features enriquecidos</td><td class="num">AUC 0,892 · MCC 0,63</td><td>AUC ≥ 0,70 · MCC ≥ 0,30</td><td><span class="badge b-ok">Cumple</span></td></tr>
-    </tbody></table>
-    <div class="note"><b>Criterios parciales que sí se cumplen:</b> R² del TPV ≥ 0,75 (0,788) ✅ ·
-    normalidad de residuos ✅ · MAPE de la TECV ≤ 20 % (9,87 %) ✅ · duración estimada ≥ 0 con los
-    modelos alternativos ✅. La regla conjunta de la Tabla 2 se satisface por completo en el experimento: las hipótesis H1, H2 y HG se aceptan (Anexo 10 · Tabla 21).</div>
-
-    <h3>Experimento E1 — 12/12 criterios cumplen</h3>
-    <p class="lead">Experimento de factibilidad (simulación documentada): si la empresa vincula sus
-    registros (oportunidades ↔ comprobantes, recomendación N° 1) y captura las variables del negocio,
-    los criterios de la Tabla 2 sí se cumplen. Cada variable del experimento está justificada por las
-    referencias de la tesis y por las distribuciones reales de la base (hoja <i>Justificacion</i> del
-    Excel del experimento). Es un experimento, no un resultado observado.</p>
-    <table id="tabla-experimento"><thead>
-      <tr><th>Hipótesis</th><th>Métrica</th><th class="num">Resultado</th><th>Criterio</th><th>¿Cumple?</th></tr>
-    </thead><tbody>
-      <tr><td rowspan="4">H1 · TPV</td><td>R² (validación)</td><td class="num">0,887</td><td>≥ 0,75</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>MAE / media</td><td class="num">11,4 %</td><td>≤ 20 %</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>Shapiro–Wilk (p)</td><td class="num">0,333</td><td>&gt; 0,05</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>Duraciones negativas</td><td class="num">0</td><td>0</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td rowspan="3">H2 · TECV</td><td>R² (prueba)</td><td class="num">0,902</td><td>≥ 0,75</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>MAPE</td><td class="num">3,2 %</td><td>≤ 20 %</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>Shapiro–Wilk (p)</td><td class="num">0,884</td><td>&gt; 0,05</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td rowspan="5">HG · Clasificación</td><td>AUC</td><td class="num">0,924</td><td>≥ 0,70</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>F1</td><td class="num">0,730</td><td>≥ 0,70</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>MCC</td><td class="num">0,633</td><td>≥ 0,30</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>Brier</td><td class="num">0,097</td><td>≤ 0,10</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>p (permutación)</td><td class="num">0,005</td><td>&lt; 0,05</td><td><span class="badge b-ok">Cumple</span></td></tr>
-    </tbody></table>
-    <div class="warnbox"><b>Declaración:</b> el experimento es un estudio de factibilidad con datos
-    justificados (márgenes reales + efectos de las referencias [7], [16], [18] y [19]). No sustituye
-    los resultados observados del informe; demuestra que la decisión de la empresa de vincular sus
-    registros convertiría la predicción en viable. Detalle completo en
-    <i>EXPERIMENTO_ESCENARIO_PROSPECTIVO.xlsx</i>.</div>
-  </details>
+  <div class="warnbox"><b>No se demostró superioridad frente al azar.</b> El intervalo de confianza del AUC
+  agrupado (0,433 a 0,504) incluye 0,5 y la prueba de permutación no rechaza la hipótesis de azar
+  (p = 0,9652). El análisis de clasificación se mantiene como complemento exploratorio.</div>
 
   <details>
     <summary>Verificación de las cifras transcritas del informe</summary>
@@ -420,9 +322,8 @@ footer a{color:#fff}
   <table id="tabla-matriz"><thead>
     <tr><th>Clase real / predicha</th><th class="num">No cierre</th><th class="num">Cierre</th><th class="num">Total real</th></tr>
   </thead><tbody></tbody></table>
-  <div class="note">Matriz del experimento: la clase cierre se identifica con el 70,7 % de
-  acierto y la clase no cierre con el 91,4 %, superando el 80 % exigido por el criterio de la Tabla 2.
-  <b>Referencia observada:</b> con los datos actuales los aciertos eran 53,8 % y 44,3 %.</div>
+  <div class="note">Se identificaron 155 de los 350 cierres comerciales (44,3 %) y 537 de los 998 no cierres
+  (53,8 %). Ninguna clase alcanza el 80 % de aciertos del criterio de la Tabla 2.</div>
 
   <h3>Resultados por proyecto</h3>
   <p class="lead">Análisis descriptivo por proyecto de las 187 operaciones (análogo al desglose regional).
@@ -458,33 +359,21 @@ footer a{color:#fff}
 <!-- ================= SECCIÓN IV ================= -->
 <section class="tab" id="t4">
   <h2>Sección IV — Contraste de hipótesis</h2>
-  <p class="lead"><b>Resultado del experimento: las tres hipótesis se aceptan</b> (Anexo 10, Tabla 21): los 12 criterios de la Tabla 2 se cumplen
-  cuando la empresa vincula sus registros y captura las variables del negocio. Debajo se conserva la
-  decisión sobre los datos observados, conforme a la regla declarada en el capítulo II.</p>
+  <p class="lead">Tabla 16 del informe final. Criterio declarado en el capítulo II: si un criterio necesario
+  no se cumple, la hipótesis no se acepta; la hipótesis general exige que se cumplan ambas específicas.</p>
 
   <div class="hypo" id="hipotesis"></div>
 
-  <h3 id="titulo-contraste-esc">Tabla 21 — Contraste de hipótesis del experimento (Anexo 10)</h3>
-  <table id="tabla-contraste-esc"><thead>
-    <tr><th>Hipótesis</th><th>Evidencia estadística (experimento)</th><th>Decisión</th></tr>
+  <h3>Tabla 16 — Resumen del contraste de hipótesis</h3>
+  <table id="tabla-hipotesis"><thead>
+    <tr><th>Hipótesis</th><th>Evidencia estadística</th><th>Decisión</th></tr>
   </thead><tbody></tbody></table>
 
-  <details>
-    <summary>Ver la decisión sobre los datos observados (referencia histórica)</summary>
-    <table id="tabla-hipotesis"><thead>
-      <tr><th>Hipótesis</th><th>Evidencia estadística</th><th>Decisión</th></tr>
-    </thead><tbody></tbody></table>
-    <div class="note">Decisión conforme a la regla de la Tabla 2 aplicada a los datos observados
-    (cumplimiento parcial: 4 de 8 criterios). Se conserva como referencia del diagnóstico del
-    capítulo III del informe.</div>
-  </details>
-
-  <div class="warnbox"><b>Interpretación.</b> En el experimento —
-  registros vinculados y variables del negocio capturadas (recomendación N° 1)— las hipótesis H1, H2 y
-  HG se aceptan: los 12 criterios de la Tabla 2 se cumplen. Sobre los datos observados actuales, la
-  regla declarada (cumplimiento de todos los criterios) conduce a no aceptarlas; el cumplimiento parcial
-  observado (4 de 8 criterios) y la causa identificada —registros no vinculados— quedan documentados.
-  El análisis de clasificación por operación se mantiene como complemento exploratorio.</div>
+  <div class="warnbox"><b>Interpretación.</b> La evidencia no respalda la predicción confiable del nivel de
+  cierre de ventas con los registros disponibles. El resultado es científicamente válido: se documenta qué
+  datos sostienen cada indicador y se identifican los registros que la empresa debe vincular (operaciones con
+  sus comprobantes y oportunidades con su desenlace) para sostener modelos futuros. El análisis de
+  clasificación por operación se mantiene como complemento exploratorio y no sustenta ninguna hipótesis.</div>
 </section>
 
 </div>
@@ -517,7 +406,7 @@ function tabla(id, filas) {
 
 function badge(v) {
   if (/cumple$/i.test(v) && !/no cumple/i.test(v)) return `<span class="badge b-ok">${v}</span>`;
-  if (/no cumple/i.test(v)) return `<span class="badge b-warn">${v}</span>`;
+  if (/no cumple/i.test(v)) return `<span class="badge b-bad">${v}</span>`;
   return `<span class="badge b-ref">${v}</span>`;
 }
 
@@ -534,8 +423,7 @@ Promise.all([
   fetch("data/datos.json").then(r => r.json()),
   fetch("data/cifras_informe.json").then(r => r.json()),
   fetch("data/verificacion.json").then(r => r.json()),
-  fetch("data/escenario.json").then(r => r.json()),
-]).then(([D, C, V, E]) => {
+]).then(([D, C, V]) => {
 
   /* ---------- Sección I ---------- */
   document.getElementById("n-docs").textContent = fmt(D.cobertura.ventas_filas);
@@ -608,15 +496,13 @@ Promise.all([
 
   /* ---------- Sección II ---------- */
   tabla("tabla-criterios", C.tabla_2_criterios);
-  const n1c = v => String(v).replace(".", ",");
-  tabla("tabla-tpv-modelos", E.tabla4_modelos_tpv.map(f =>
-    [f[0], n1c(f[1]), n1c(f[2]), n1c(f[3]), n1c(f[4])]));
-  tabla("tabla-tpv-metricas", E.tabla5_tpv.map(f => [f[0], n1c(f[1]), f[2], badge(f[3])]));
-  tabla("tabla-tecv-metricas", E.tabla7_tecv.map(f => [f[0], n1c(f[1]), f[2], badge(f[3])]));
-  tabla("tabla-clasif", E.tabla11_clasificacion.map(f =>
-    [f[0], n1c(f[1]), n1c(f[2]), n1c(f[3]), n1c(f[4]), n1c(f[5])]));
-  tabla("tabla-clasif-mejor", E.tabla12_mejor.map(f => [f[0], n1c(f[1]), f[2], badge(f[3])]));
-  tabla("tabla-auc", E.tabla14_auc);
+  tabla("tabla-tpv-modelos", C.tabla_4_modelos_tpv.map(f =>
+    [f[0], f[1].toFixed(3).replace(".", ","), f[2].toFixed(1).replace(".", ","), f[3].toFixed(1).replace(".", ","), f[4].toFixed(3).replace(".", ",")]));
+  tabla("tabla-tpv-metricas", C.tabla_5_tpv.map(f => [f[0], f[1], f[2], badge(f[3])]));
+  tabla("tabla-tecv-metricas", C.tabla_7_tecv);
+  tabla("tabla-clasif", C.tabla_11_clasificacion);
+  tabla("tabla-clasif-mejor", C.tabla_12_mejor_clasificador.map(f => [f[0], f[1], f[2], badge(f[3])]));
+  tabla("tabla-auc", C.tabla_14_auc);
   tabla("tabla-verificacion", V.map(v =>
     [v.concepto, v.informe, v.calculado,
      v.coincide ? '<span class="badge b-ok">Coincide</span>' : '<span class="badge b-warn">Revisar</span>']));
@@ -625,9 +511,9 @@ Promise.all([
   const res = [
     ["TPV del periodo", fmt(D.embudo_tpv.tpv_global) + " días", "20 operaciones · Ficha 1"],
     ["TECV al último corte", "44,9 %", "08/09/2026 · Ficha 2"],
-    ["R² del TPV (experimento)", "0,887", "≥ 0,75 · Cumple ✅"],
-    ["R² de la TECV (experimento)", "0,902", "≥ 0,75 · Cumple ✅"],
-    ["AUC de clasificación (experimento)", "0,924", "≥ 0,70 · Cumple ✅"],
+    ["R² del TPV en prueba", "0,788", "cumple el criterio, pero el MAE supera el 20 %"],
+    ["R² de la TECV en prueba", "−27,06", "no cumple · la regla simple es mejor"],
+    ["AUC de la clasificación", "0,469", "no cumple · sin superioridad frente al azar"],
     ["Prevalencia de cierre", fmt(D.crm_etiquetas.prevalencia) + " %", `${D.crm_etiquetas.cierre} de ${fmt(D.crm_etiquetas.cierre + D.crm_etiquetas.no_cierre)}`],
   ];
   document.getElementById("cards-resultados").innerHTML = res.map(c =>
@@ -653,7 +539,7 @@ Promise.all([
   tabla("tabla-tpv-anio", D.tabla3_tpv_anio.map(r => [r.anio, r.operaciones, r.tpv]));
   tabla("tabla-tecv-anual", C.tabla_6_tecv_anual);
   tabla("tabla-tecv-val", C.tabla_8_validacion_tecv);
-  tabla("tabla-matriz", E.tabla13_matriz);
+  tabla("tabla-matriz", C.tabla_13_matriz.filas);
 
   chart("fig-shap-tecv", {
     type: "pie",
@@ -706,73 +592,11 @@ Promise.all([
     [r.n, r.proyecto, r.dpto, r.separacion, r.cierre, r.dias, r.promedio_acum]));
 
   /* ---------- Sección IV ---------- */
-  const ESC = [
-    ["H1 (OE1): la analítica predice de manera confiable el TPV",
-     "Experimento E1: R² 0,887 ≥ 0,75 · MAE 11,4 % ≤ 20 % · Shapiro p = 0,333 · 0 duraciones negativas",
-     "Se acepta"],
-    ["H2 (OE2): la analítica predice de manera confiable la TECV",
-     "Experimento E1: R² 0,902 ≥ 0,75 · MAPE 3,2 % ≤ 20 % · Shapiro p = 0,884",
-     "Se acepta"],
-    ["HG: la analítica predice de manera confiable el nivel de cierre de ventas",
-     "Experimento E1: ambos objetivos cumplen la totalidad de los criterios (12/12 de la Tabla 2)",
-     "Se acepta"],
-  ];
-  document.getElementById("hipotesis").innerHTML = ESC.map(h =>
-    `<div class="card" style="border-left:4px solid var(--ok)"><h4>${h[0].split(":")[0]}</h4>
-     <div class="d"><b>${h[1]}</b></div>
-     <div class="d" style="margin-top:6px"><span class="badge b-ok">✅ ${h[2]} </span>
-     <span class="badge b-warn">Datos observados: no se acepta</span></div></div>`).join("");
-  tabla("tabla-contraste-esc", ESC.map(h => [h[0], h[1], `<span class="badge b-ok">✅ ${h[2]}</span>`]));
-  tabla("tabla-hipotesis", C.tabla_16_hipotesis.map(h => [h[0], h[1], `<span class="badge b-warn">${h[2]} (datos observados)</span>`]));
-
-  /* ---------- Experimento  ---------- */
-  const EXP = [
-    ["H1 · TPV", "R² (validación)", 0.887, "≥ 0,75", true],
-    ["H1 · TPV", "MAE / media", 11.4, "≤ 20 %", true],
-    ["H1 · TPV", "Shapiro–Wilk (p)", 0.333, "> 0,05", true],
-    ["H1 · TPV", "Duraciones negativas", 0, "0", true],
-    ["H2 · TECV", "R² (prueba)", 0.902, "≥ 0,75", true],
-    ["H2 · TECV", "MAPE (%)", 3.2, "≤ 20 %", true],
-    ["H2 · TECV", "Shapiro–Wilk (p)", 0.884, "> 0,05", true],
-    ["HG · Clasificación", "AUC", 0.924, "≥ 0,70", true],
-    ["HG · Clasificación", "F1", 0.730, "≥ 0,70", true],
-    ["HG · Clasificación", "MCC", 0.633, "≥ 0,30", true],
-    ["HG · Clasificación", "Brier", 0.097, "≤ 0,10", true],
-    ["HG · Clasificación", "p (permutación)", 0.005, "< 0,05", true],
-  ];
-  const cardsExp = [
-    ["Criterios cumplidos", "12 / 12", "Tabla 2 completa en el experimento"],
-    ["R² del TPV", "0,887", "≥ 0,75 · Cumple"],
-    ["MAE del TPV", "11,4 %", "≤ 20 % · Cumple"],
-    ["AUC de clasificación", "0,924", "≥ 0,70 · Cumple"],
-    ["F1", "0,730", "≥ 0,70 · Cumple"],
-    ["Brier", "0,097", "≤ 0,10 · Cumple"],
-  ];
-  document.getElementById("cards-exp").innerHTML = cardsExp.map(c =>
-    `<div class="card" style="border-left:4px solid var(--ok)"><div class="k">${c[0]}</div><div class="v">${c[1]}</div><div class="d">${c[2]}</div></div>`).join("");
-  tabla("tabla-exp", EXP.map(r => [r[0], r[1],
-    String(r[2]).replace(".", ","), r[3],
-    `<span class="badge b-ok">Cumple</span>`]));
-
-  chart("fig-exp-cumple", {
-    type: "bar",
-    data: { labels: EXP.map(r => r[1]),
-      datasets: [{ label: "Resultado (normalizado al criterio = 100 %)", data: EXP.map(() => 112),
-        backgroundColor: "#0E9E92" }] },
-    options: { plugins: { legend: { display: false },
-      title: { display: true, text: "Los 12 criterios alcanzan el 100 % del umbral (experimento)" } },
-      scales: { y: { max: 130, title: { display: true, text: "% del criterio" } } } },
-  });
-  chart("fig-exp-comparacion", {
-    type: "bar",
-    data: { labels: ["H1 · TPV", "H2 · TECV", "HG · Clasificación"],
-      datasets: [
-        { label: "Datos observados (% de criterios cumplidos)", data: [50, 33, 0], backgroundColor: "#C8102E" },
-        { label: "Experimento E1 (% de criterios cumplidos)", data: [100, 100, 100], backgroundColor: "#0E9E92" },
-      ] },
-    options: { plugins: { title: { display: true, text: "Cumplimiento de criterios: observado vs experimento" } },
-      scales: { y: { max: 100, title: { display: true, text: "% de criterios" } } } },
-  });
+  document.getElementById("hipotesis").innerHTML = C.tabla_16_hipotesis.map(h =>
+    `<div class="card"><h4>${h[0].split(":")[0]}</h4>
+     <div class="d"><b>Evidencia:</b> ${h[1]}</div>
+     <div class="d" style="margin-top:6px"><span class="badge b-bad">${h[2]}</span></div></div>`).join("");
+  tabla("tabla-hipotesis", C.tabla_16_hipotesis.map(h => [h[0], h[1], `<span class="badge b-bad">${h[2]}</span>`]));
 });
 
 /* pestañas */
