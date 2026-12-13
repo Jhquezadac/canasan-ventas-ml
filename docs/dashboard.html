@@ -104,8 +104,7 @@ footer a{color:#fff}
       <button class="active" data-tab="t1">I · Datos utilizados</button>
       <button data-tab="t2">II · Métricas</button>
       <button data-tab="t3">III · Resultados</button>
-      <button data-tab="t4">IV · Hipótesis</button>
-      <button data-tab="t5">V · Escenario prospectivo</button>
+      <button data-tab="t5">IV · Hipótesis</button>
     </nav>
   </div>
 </header>
@@ -357,27 +356,8 @@ footer a{color:#fff}
   </details>
 </section>
 
-<!-- ================= SECCIÓN IV ================= -->
-<section class="tab" id="t4">
-  <h2>Sección IV — Contraste de hipótesis</h2>
-  <p class="lead">Tabla 16 del informe final. Criterio declarado en el capítulo II: si un criterio necesario
-  no se cumple, la hipótesis no se acepta; la hipótesis general exige que se cumplan ambas específicas.</p>
-
-  <div class="hypo" id="hipotesis"></div>
-
-  <h3>Tabla 16 — Resumen del contraste de hipótesis</h3>
-  <table id="tabla-hipotesis"><thead>
-    <tr><th>Hipótesis</th><th>Evidencia estadística</th><th>Decisión</th></tr>
-  </thead><tbody></tbody></table>
-
-  <div class="warnbox"><b>Interpretación.</b> La evidencia no respalda la predicción confiable del nivel de
-  cierre de ventas con los registros disponibles. El resultado es científicamente válido: se documenta qué
-  datos sostienen cada indicador y se identifican los registros que la empresa debe vincular (operaciones con
-  sus comprobantes y oportunidades con su desenlace) para sostener modelos futuros. El análisis de
-  clasificación por operación se mantiene como complemento exploratorio y no sustenta ninguna hipótesis.</div>
-</section>
 <section class="tab" id="t5">
-  <h2>Anexo 10 · Escenario prospectivo</h2>
+  <h2>IV · Hipótesis</h2>
   <p class="lead">¿Cómo cambiaría la predicción si la inmobiliaria vinculara las oportunidades con sus comprobantes y registrara las características de cada venta?</p>
   <div class="note"><b>Simulación de factibilidad con 300 operaciones.</b> Se usaron distribuciones de la base comercial y supuestos sobre el negocio. Las decisiones de las hipótesis del capítulo III se mantienen en la sección IV.</div>
   <div class="cards"><div class="card"><div class="k">Criterios cumplidos</div><div class="v">12 de 12</div><div class="d">Tabla 21 · Anexo 10</div></div><div class="card"><div class="k">Tiempo de venta</div><div class="v">0,887</div><div class="d">R² de validación</div></div><div class="card"><div class="k">Tasa de cierre</div><div class="v">0,902</div><div class="d">R² de prueba</div></div><div class="card"><div class="k">Clasificación</div><div class="v">0,924</div><div class="d">AUC agrupado</div></div></div>
@@ -657,11 +637,9 @@ Promise.all([
     [r.n, r.proyecto, r.dpto, r.separacion, r.cierre, r.dias, r.promedio_acum]));
 
   /* ---------- Sección IV ---------- */
-  document.getElementById("hipotesis").innerHTML = C.tabla_16_hipotesis.map(h =>
     `<div class="card"><h4>${h[0].split(":")[0]}</h4>
      <div class="d"><b>Evidencia:</b> ${h[1]}</div>
      <div class="d" style="margin-top:6px"><span class="badge b-bad">${h[2]}</span></div></div>`).join("");
-  tabla("tabla-hipotesis", C.tabla_16_hipotesis.map(h => [h[0], h[1], `<span class="badge b-bad">${h[2]}</span>`]));
 });
 
 function graficosProspectivos() {
