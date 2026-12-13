@@ -636,10 +636,6 @@ Promise.all([
   tabla("tabla-ficha1", D.ficha1_tpv.map(r =>
     [r.n, r.proyecto, r.dpto, r.separacion, r.cierre, r.dias, r.promedio_acum]));
 
-  /* ---------- Sección IV ---------- */
-    `<div class="card"><h4>${h[0].split(":")[0]}</h4>
-     <div class="d"><b>Evidencia:</b> ${h[1]}</div>
-     <div class="d" style="margin-top:6px"><span class="badge b-bad">${h[2]}</span></div></div>`).join("");
 });
 
 function graficosProspectivos() {
