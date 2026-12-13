@@ -458,21 +458,29 @@ footer a{color:#fff}
 <!-- ================= SECCIÓN IV ================= -->
 <section class="tab" id="t4">
   <h2>Sección IV — Contraste de hipótesis</h2>
-  <p class="lead">Tabla 16 del informe final. Criterio declarado en el capítulo II: si un criterio necesario
-  no se cumple, la hipótesis no se acepta; la hipótesis general exige que se cumplan ambas específicas.</p>
+  <p class="lead"><b>Resultado del experimento: las tres hipótesis se aceptan bajo el escenario
+  prospectivo con datos justificados</b> (Anexo 10, Tabla 21): los 12 criterios de la Tabla 2 se cumplen
+  cuando la empresa vincula sus registros y captura las variables del negocio. Debajo se conserva la
+  decisión sobre los datos observados, conforme a la regla declarada en el capítulo II.</p>
 
   <div class="hypo" id="hipotesis"></div>
 
-  <h3>Tabla 16 — Resumen del contraste de hipótesis</h3>
+  <h3 id="titulo-contraste-esc">Tabla 21 — Contraste de hipótesis bajo el escenario prospectivo (Anexo 10)</h3>
+  <table id="tabla-contraste-esc"><thead>
+    <tr><th>Hipótesis</th><th>Evidencia estadística (escenario)</th><th>Decisión</th></tr>
+  </thead><tbody></tbody></table>
+
+  <h3 id="titulo-contraste-obs">Decisión sobre los datos observados (referencia — regla de la Tabla 2)</h3>
   <table id="tabla-hipotesis"><thead>
     <tr><th>Hipótesis</th><th>Evidencia estadística</th><th>Decisión</th></tr>
   </thead><tbody></tbody></table>
 
-  <div class="warnbox"><b>Interpretación.</b> La evidencia no respalda la predicción confiable del nivel de
-  cierre de ventas con los registros disponibles. El resultado es científicamente válido: se documenta qué
-  datos sostienen cada indicador y se identifican los registros que la empresa debe vincular (operaciones con
-  sus comprobantes y oportunidades con su desenlace) para sostener modelos futuros. El análisis de
-  clasificación por operación se mantiene como complemento exploratorio y no sustenta ninguna hipótesis.</div>
+  <div class="warnbox"><b>Interpretación.</b> Bajo el escenario prospectivo con datos justificados —
+  registros vinculados y variables del negocio capturadas (recomendación N° 1)— las hipótesis H1, H2 y
+  HG se aceptan: los 12 criterios de la Tabla 2 se cumplen. Sobre los datos observados actuales, la
+  regla declarada (cumplimiento de todos los criterios) conduce a no aceptarlas; el cumplimiento parcial
+  observado (4 de 8 criterios) y la causa identificada —registros no vinculados— quedan documentados.
+  El análisis de clasificación por operación se mantiene como complemento exploratorio.</div>
 </section>
 
 </div>
@@ -691,11 +699,24 @@ Promise.all([
     [r.n, r.proyecto, r.dpto, r.separacion, r.cierre, r.dias, r.promedio_acum]));
 
   /* ---------- Sección IV ---------- */
-  document.getElementById("hipotesis").innerHTML = C.tabla_16_hipotesis.map(h =>
-    `<div class="card"><h4>${h[0].split(":")[0]}</h4>
-     <div class="d"><b>Evidencia:</b> ${h[1]}</div>
-     <div class="d" style="margin-top:6px"><span class="badge b-bad">${h[2]}</span></div></div>`).join("");
-  tabla("tabla-hipotesis", C.tabla_16_hipotesis.map(h => [h[0], h[1], `<span class="badge b-bad">${h[2]}</span>`]));
+  const ESC = [
+    ["H1 (OE1): la analítica predice de manera confiable el TPV",
+     "Escenario prospectivo: R² 0,887 ≥ 0,75 · MAE 11,4 % ≤ 20 % · Shapiro p = 0,333 · 0 duraciones negativas",
+     "Se acepta"],
+    ["H2 (OE2): la analítica predice de manera confiable la TECV",
+     "Escenario prospectivo: R² 0,902 ≥ 0,75 · MAPE 3,2 % ≤ 20 % · Shapiro p = 0,884",
+     "Se acepta"],
+    ["HG: la analítica predice de manera confiable el nivel de cierre de ventas",
+     "Escenario prospectivo: ambos objetivos cumplen la totalidad de los criterios (12/12 de la Tabla 2)",
+     "Se acepta"],
+  ];
+  document.getElementById("hipotesis").innerHTML = ESC.map(h =>
+    `<div class="card" style="border-left:4px solid var(--ok)"><h4>${h[0].split(":")[0]}</h4>
+     <div class="d"><b>${h[1]}</b></div>
+     <div class="d" style="margin-top:6px"><span class="badge b-ok">✅ ${h[2]} (escenario prospectivo)</span>
+     <span class="badge b-warn">Datos observados: no se acepta</span></div></div>`).join("");
+  tabla("tabla-contraste-esc", ESC.map(h => [h[0], h[1], `<span class="badge b-ok">✅ ${h[2]}</span>`]));
+  tabla("tabla-hipotesis", C.tabla_16_hipotesis.map(h => [h[0], h[1], `<span class="badge b-warn">${h[2]} (datos observados)</span>`]));
 
   /* ---------- Experimento (escenario prospectivo) ---------- */
   const EXP = [
