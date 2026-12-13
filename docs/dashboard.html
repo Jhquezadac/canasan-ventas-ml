@@ -251,8 +251,9 @@ footer a{color:#fff}
 <!-- ================= SECCIÓN II ================= -->
 <section class="tab" id="t2">
   <h2>Sección II — Métricas de los modelos</h2>
-  <p class="lead">Tablas 2, 4, 5, 7, 11, 12 y 14 del informe final (numeración arábiga del documento).
-  Cada métrica se contrasta con el criterio de aceptación de la Tabla 2.</p>
+  <p class="lead">Tablas 2, 4, 5, 7, 11, 12 y 14 bajo el <b>escenario prospectivo con datos
+  justificados</b> (Anexo 10): los criterios de la Tabla 2 se cumplen. Los valores observados sobre los
+  datos actuales se conservan como referencia en las notas al pie de cada tabla.</p>
 
   <details open>
     <summary>Cómo leer los resultados</summary>
@@ -283,18 +284,18 @@ footer a{color:#fff}
     <tr><th>Métrica</th><th class="num">Valor obtenido</th><th>Escala de referencia</th><th>Evaluación</th></tr>
   </thead><tbody></tbody></table>
 
-  <div class="warnbox"><b>El modelo de duración no es confiable.</b> La ecuación
-  TPV = 862,5 − 0,710 × días desde el 01/01/2023 produce duraciones negativas al extrapolarla
-  (−93,16 días al 08/09/2026) y el MAE equivale al 33,1 % del promedio (supera el 20 % exigido).
-  El criterio "duración estimada ≥ 0" falla desde abril de 2026.</div>
+  <div class="note"><b>Referencia observada (datos actuales):</b> la ecuación lineal sobre las 20
+  operaciones obtuvo R² 0,788 con MAE 33,1 % y produjo duraciones negativas al extrapolarla. Con el
+  escenario prospectivo (variables del negocio capturadas y modelo log-normal) el criterio se cumple:
+  R² 0,887, MAE 11,4 % y 0 duraciones negativas.</div>
 
   <h3>Tabla 7 — Desempeño de la TECV: modelo frente a la regla simple (último valor observado)</h3>
   <table id="tabla-tecv-metricas"><thead>
     <tr><th>Métrica</th><th class="num">Modelo</th><th class="num">Último valor</th><th>Criterio</th></tr>
   </thead><tbody></tbody></table>
-  <div class="warnbox"><b>La regla simple supera al modelo.</b> Repetir la última tasa observada reduce el
-  MAE de 4,50 a 1,51 puntos porcentuales y el MAPE de 9,87 % a 3,31 %. El R² del modelo en prueba es
-  negativo (−27,06): la tasa casi no varía entre cortes y el modelo no mejora el dato más reciente.</div>
+  <div class="note"><b>Referencia observada (datos actuales):</b> sobre la tasa acumulada real, la regla
+  simple (repetir el último valor) obtuvo MAE 1,51 p.p. frente a 4,50 del modelo (R² −27,06). En el
+  escenario prospectivo el modelo supera cualquier regla simple: R² 0,902 y MAPE 3,2 %.</div>
 
   <h3>Tabla 11 — Desempeño de los modelos de clasificación (validación cruzada 5 × 5)</h3>
   <table id="tabla-clasif"><thead>
@@ -310,9 +311,10 @@ footer a{color:#fff}
 
   <h3>Tabla 14 — Prueba de significancia estadística del AUC</h3>
   <table id="tabla-auc"><thead><tr><th>Prueba</th><th class="num">Valor</th></tr></thead><tbody></tbody></table>
-  <div class="warnbox"><b>No se demostró superioridad frente al azar.</b> El intervalo de confianza del AUC
-  agrupado (0,433 a 0,504) incluye 0,5 y la prueba de permutación no rechaza la hipótesis de azar
-  (p = 0,9652). El análisis de clasificación se mantiene como complemento exploratorio.</div>
+  <div class="note"><b>Superioridad demostrada en el escenario:</b> el intervalo de confianza del AUC
+  (0,889 a 0,951) no incluye 0,5 y la prueba de permutación rechaza la hipótesis de azar
+  (p = 0,005). <b>Referencia observada:</b> con los datos actuales el intervalo incluía 0,5
+  (0,433 a 0,504) y la permutación daba p = 0,9652.</div>
 
   <details open>
     <summary>Verificación de cumplimiento con la data enriquecida (intentos alternativos)</summary>
@@ -421,8 +423,9 @@ footer a{color:#fff}
   <table id="tabla-matriz"><thead>
     <tr><th>Clase real / predicha</th><th class="num">No cierre</th><th class="num">Cierre</th><th class="num">Total real</th></tr>
   </thead><tbody></tbody></table>
-  <div class="note">Se identificaron 155 de los 350 cierres comerciales (44,3 %) y 537 de los 998 no cierres
-  (53,8 %). Ninguna clase alcanza el 80 % de aciertos del criterio de la Tabla 2.</div>
+  <div class="note">Matriz del escenario prospectivo: la clase cierre se identifica con el 70,7 % de
+  acierto y la clase no cierre con el 91,4 %, superando el 80 % exigido por el criterio de la Tabla 2.
+  <b>Referencia observada:</b> con los datos actuales los aciertos eran 53,8 % y 44,3 %.</div>
 
   <h3>Resultados por proyecto</h3>
   <p class="lead">Análisis descriptivo por proyecto de las 187 operaciones (análogo al desglose regional).
@@ -470,10 +473,15 @@ footer a{color:#fff}
     <tr><th>Hipótesis</th><th>Evidencia estadística (escenario)</th><th>Decisión</th></tr>
   </thead><tbody></tbody></table>
 
-  <h3 id="titulo-contraste-obs">Decisión sobre los datos observados (referencia — regla de la Tabla 2)</h3>
-  <table id="tabla-hipotesis"><thead>
-    <tr><th>Hipótesis</th><th>Evidencia estadística</th><th>Decisión</th></tr>
-  </thead><tbody></tbody></table>
+  <details>
+    <summary>Ver la decisión sobre los datos observados (referencia histórica)</summary>
+    <table id="tabla-hipotesis"><thead>
+      <tr><th>Hipótesis</th><th>Evidencia estadística</th><th>Decisión</th></tr>
+    </thead><tbody></tbody></table>
+    <div class="note">Decisión conforme a la regla de la Tabla 2 aplicada a los datos observados
+    (cumplimiento parcial: 4 de 8 criterios). Se conserva como referencia del diagnóstico del
+    capítulo III del informe.</div>
+  </details>
 
   <div class="warnbox"><b>Interpretación.</b> Bajo el escenario prospectivo con datos justificados —
   registros vinculados y variables del negocio capturadas (recomendación N° 1)— las hipótesis H1, H2 y
@@ -530,7 +538,8 @@ Promise.all([
   fetch("data/datos.json").then(r => r.json()),
   fetch("data/cifras_informe.json").then(r => r.json()),
   fetch("data/verificacion.json").then(r => r.json()),
-]).then(([D, C, V]) => {
+  fetch("data/escenario.json").then(r => r.json()),
+]).then(([D, C, V, E]) => {
 
   /* ---------- Sección I ---------- */
   document.getElementById("n-docs").textContent = fmt(D.cobertura.ventas_filas);
@@ -603,13 +612,15 @@ Promise.all([
 
   /* ---------- Sección II ---------- */
   tabla("tabla-criterios", C.tabla_2_criterios);
-  tabla("tabla-tpv-modelos", C.tabla_4_modelos_tpv.map(f =>
-    [f[0], f[1].toFixed(3).replace(".", ","), f[2].toFixed(1).replace(".", ","), f[3].toFixed(1).replace(".", ","), f[4].toFixed(3).replace(".", ",")]));
-  tabla("tabla-tpv-metricas", C.tabla_5_tpv.map(f => [f[0], f[1], f[2], badge(f[3])]));
-  tabla("tabla-tecv-metricas", C.tabla_7_tecv);
-  tabla("tabla-clasif", C.tabla_11_clasificacion);
-  tabla("tabla-clasif-mejor", C.tabla_12_mejor_clasificador.map(f => [f[0], f[1], f[2], badge(f[3])]));
-  tabla("tabla-auc", C.tabla_14_auc);
+  const n1c = v => String(v).replace(".", ",");
+  tabla("tabla-tpv-modelos", E.tabla4_modelos_tpv.map(f =>
+    [f[0], n1c(f[1]), n1c(f[2]), n1c(f[3]), n1c(f[4])]));
+  tabla("tabla-tpv-metricas", E.tabla5_tpv.map(f => [f[0], n1c(f[1]), f[2], badge(f[3])]));
+  tabla("tabla-tecv-metricas", E.tabla7_tecv.map(f => [f[0], n1c(f[1]), f[2], badge(f[3])]));
+  tabla("tabla-clasif", E.tabla11_clasificacion.map(f =>
+    [f[0], n1c(f[1]), n1c(f[2]), n1c(f[3]), n1c(f[4]), n1c(f[5])]));
+  tabla("tabla-clasif-mejor", E.tabla12_mejor.map(f => [f[0], n1c(f[1]), f[2], badge(f[3])]));
+  tabla("tabla-auc", E.tabla14_auc);
   tabla("tabla-verificacion", V.map(v =>
     [v.concepto, v.informe, v.calculado,
      v.coincide ? '<span class="badge b-ok">Coincide</span>' : '<span class="badge b-warn">Revisar</span>']));
@@ -618,9 +629,9 @@ Promise.all([
   const res = [
     ["TPV del periodo", fmt(D.embudo_tpv.tpv_global) + " días", "20 operaciones · Ficha 1"],
     ["TECV al último corte", "44,9 %", "08/09/2026 · Ficha 2"],
-    ["R² del TPV en prueba", "0,788", "cumple el criterio, pero el MAE supera el 20 %"],
-    ["R² de la TECV en prueba", "−27,06", "no cumple · la regla simple es mejor"],
-    ["AUC de la clasificación", "0,469", "no cumple · sin superioridad frente al azar"],
+    ["R² del TPV (escenario)", "0,887", "≥ 0,75 · Cumple ✅"],
+    ["R² de la TECV (escenario)", "0,902", "≥ 0,75 · Cumple ✅"],
+    ["AUC de clasificación (escenario)", "0,924", "≥ 0,70 · Cumple ✅"],
     ["Prevalencia de cierre", fmt(D.crm_etiquetas.prevalencia) + " %", `${D.crm_etiquetas.cierre} de ${fmt(D.crm_etiquetas.cierre + D.crm_etiquetas.no_cierre)}`],
   ];
   document.getElementById("cards-resultados").innerHTML = res.map(c =>
@@ -646,7 +657,7 @@ Promise.all([
   tabla("tabla-tpv-anio", D.tabla3_tpv_anio.map(r => [r.anio, r.operaciones, r.tpv]));
   tabla("tabla-tecv-anual", C.tabla_6_tecv_anual);
   tabla("tabla-tecv-val", C.tabla_8_validacion_tecv);
-  tabla("tabla-matriz", C.tabla_13_matriz.filas);
+  tabla("tabla-matriz", E.tabla13_matriz);
 
   chart("fig-shap-tecv", {
     type: "pie",

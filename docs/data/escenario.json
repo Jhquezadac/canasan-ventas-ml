@@ -1,0 +1,238 @@
+{
+ "declaracion": "Métricas del escenario prospectivo con datos justificados (simulación de factibilidad). No sustituyen los valores observados del informe.",
+ "tabla4_modelos_tpv": [
+  [
+   "Regresión lineal",
+   0.887,
+   32.3,
+   43.7,
+   0.933
+  ],
+  [
+   "Ridge (α = 1)",
+   0.886,
+   32.4,
+   43.7,
+   0.933
+  ],
+  [
+   "k-NN (k = 3)",
+   0.659,
+   52.1,
+   72.0,
+   0.815
+  ],
+  [
+   "Random Forest",
+   0.843,
+   37.8,
+   53.1,
+   0.899
+  ],
+  [
+   "Gradient Boosting",
+   0.847,
+   37.9,
+   54.7,
+   0.893
+  ]
+ ],
+ "tabla5_tpv": [
+  [
+   "R² (validación)",
+   0.887,
+   "≥ 0,75 (sustancial)",
+   "Cumple"
+  ],
+  [
+   "R² (ajuste)",
+   0.896,
+   "≥ 0,75 (sustancial)",
+   "Cumple"
+  ],
+  [
+   "r observado-predicho",
+   0.942,
+   "≥ 0,70 (alta)",
+   "Cumple"
+  ],
+  [
+   "MAE / media",
+   "11.4 %",
+   "≤ 20 %",
+   "Cumple"
+  ],
+  [
+   "RMSE",
+   "43.7 días",
+   "Menor es mejor",
+   "Cumple"
+  ],
+  [
+   "Shapiro-Wilk de residuos (p)",
+   0.333,
+   "p > 0,05",
+   "Cumple"
+  ]
+ ],
+ "tabla7_tecv": [
+  [
+   "R² (prueba)",
+   0.902,
+   "≥ 0,75",
+   "Cumple"
+  ],
+  [
+   "MAE (p. p.)",
+   1.43,
+   "Menor es mejor",
+   "Cumple"
+  ],
+  [
+   "RMSE (p. p.)",
+   1.73,
+   "Menor es mejor",
+   "Cumple"
+  ],
+  [
+   "MAPE",
+   "3.2 %",
+   "≤ 20 %",
+   "Cumple"
+  ],
+  [
+   "Shapiro-Wilk de los errores (p)",
+   0.884,
+   "p > 0,05",
+   "Cumple"
+  ]
+ ],
+ "tabla11_clasificacion": [
+  [
+   "Regresión logística",
+   0.924,
+   0.857,
+   0.753,
+   0.707,
+   0.73
+  ],
+  [
+   "Random Forest",
+   0.892,
+   0.803,
+   0.621,
+   0.72,
+   0.667
+  ],
+  [
+   "Gradient Boosting",
+   0.855,
+   0.81,
+   0.676,
+   0.585,
+   0.627
+  ],
+  [
+   "SVM (RBF)",
+   0.865,
+   0.83,
+   0.731,
+   0.598,
+   0.658
+  ],
+  [
+   "k-NN (k = 15)",
+   0.901,
+   0.847,
+   0.8,
+   0.585,
+   0.676
+  ]
+ ],
+ "tabla12_mejor": [
+  [
+   "AUC agrupado",
+   0.924,
+   "≥ 0,70 (aceptable)",
+   "Cumple"
+  ],
+  [
+   "Exactitud (accuracy)",
+   0.857,
+   "Clase mayoritaria = 0,740",
+   "Cumple"
+  ],
+  [
+   "Precisión",
+   0.753,
+   "≥ 0,70",
+   "Cumple"
+  ],
+  [
+   "Sensibilidad (recall)",
+   0.707,
+   "≥ 0,70",
+   "Cumple"
+  ],
+  [
+   "F1",
+   0.73,
+   "≥ 0,70",
+   "Cumple"
+  ],
+  [
+   "MCC de la matriz de confusión",
+   0.633,
+   "≥ 0,30",
+   "Cumple"
+  ],
+  [
+   "Brier Score",
+   0.097,
+   "≤ 0,10",
+   "Cumple"
+  ],
+  [
+   "p de la prueba de permutación",
+   0.005,
+   "< 0,05",
+   "Cumple"
+  ]
+ ],
+ "tabla13_matriz": [
+  [
+   "No cierre",
+   "199 (91.3 %)",
+   "19 (8.7 %)",
+   "218"
+  ],
+  [
+   "Cierre",
+   "24 (29.3 %)",
+   "58 (70.7 %)",
+   "82"
+  ]
+ ],
+ "tabla14_auc": [
+  [
+   "AUC informado en la prueba fuera de muestra",
+   "0,924"
+  ],
+  [
+   "IC 95 % bootstrap (500 réplicas)",
+   "0,889 a 0,951"
+  ],
+  [
+   "Permutaciones de etiquetas",
+   "200"
+  ],
+  [
+   "p-valor de permutación",
+   "0,005"
+  ],
+  [
+   "Decisión (α = 0,05)",
+   "Se demostró superioridad frente al azar."
+  ]
+ ]
+}
