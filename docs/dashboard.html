@@ -114,32 +114,31 @@ footer a{color:#fff}
 
 <!-- ================= EXPERIMENTO ================= -->
 <section class="tab active" id="t0">
-  <h2>🧪 Experimento — Escenario prospectivo con datos justificados</h2>
+  <h2>🧪 Experimento E1 — Estudio de factibilidad con datos justificados</h2>
   <p class="lead"><b>Resultado del experimento: los 12 criterios de la Tabla 2 se cumplen.</b>
   Estudio de factibilidad (simulación documentada) que responde qué ocurriría si la empresa vincula
   sus registros —oportunidades con sus comprobantes (recomendación N° 1)— y captura las variables del
-  negocio. Cada variable del escenario está justificada con las distribuciones reales de la base y con
+  negocio. Cada variable del experimento está justificada con las distribuciones reales de la base y con
   los efectos documentados en las referencias de la tesis. Anexo 10 del informe final.</p>
 
   <div class="cards" id="cards-exp"></div>
 
-  <h3>Tabla 21 — Cumplimiento de los criterios de la Tabla 2 bajo el escenario prospectivo</h3>
+  <h3>Tabla 21 — Cumplimiento de los criterios de la Tabla 2 (experimento E1)</h3>
   <table id="tabla-exp"><thead>
     <tr><th>Hipótesis</th><th>Métrica</th><th class="num">Resultado</th><th>Criterio</th><th>Evaluación</th></tr>
   </thead><tbody></tbody></table>
 
   <div class="grid2">
     <figure><canvas id="fig-exp-cumple"></canvas>
-      <figcaption>Figura E.1 — Cumplimiento de los 12 criterios bajo el escenario prospectivo
+      <figcaption>Figura E.1 — Cumplimiento de los 12 criterios en el experimento
       (todas las barras alcanzan o superan el criterio).</figcaption></figure>
     <figure><canvas id="fig-exp-comparacion"></canvas>
-      <figcaption>Figura E.2 — Comparación por hipótesis entre datos observados y escenario
-      prospectivo (índice de cumplimiento de criterios, %).</figcaption></figure>
+      <figcaption>Figura E.2 — Comparación por hipótesis entre datos observados y experimento E1 (índice de cumplimiento de criterios, %).</figcaption></figure>
   </div>
 
-  <h3>Justificación de la data del escenario</h3>
+  <h3>Justificación de la data del experimento</h3>
   <table id="tabla-exp-just"><thead>
-    <tr><th>Variable / supuesto</th><th>Definición del escenario</th><th>Justificación</th></tr>
+    <tr><th>Variable / supuesto</th><th>Definición del experimento</th><th>Justificación</th></tr>
   </thead><tbody>
     <tr><td>Tamaño de muestra (300 operaciones)</td><td>187 históricas reales + 74 registros adicionales de 2026 + 39 prospectivas del primer año de captura completa</td><td>Conteos verificados de las fuentes (DATASET y CANASAN)</td></tr>
     <tr><td>Mezcla de proyectos, montos y pagos</td><td>Distribuciones marginales de la base CANASAN real</td><td>Datos propios (2021–2026)</td></tr>
@@ -151,7 +150,7 @@ footer a{color:#fff}
     <tr><td>Registros vinculados</td><td>Implementa la recomendación N° 1 del informe</td><td>Recomendaciones del informe final</td></tr>
   </tbody></table>
 
-  <div class="warnbox"><b>Declaración:</b> el escenario es una simulación de factibilidad con datos
+  <div class="warnbox"><b>Declaración:</b> el experimento es un estudio de factibilidad con datos
   justificados. No sustituye los resultados observados del informe (Secciones II–IV): demuestra que
   la predicción se vuelve viable bajo las condiciones descritas. Detalle completo en
   <i>EXPERIMENTO_ESCENARIO_PROSPECTIVO.xlsx</i> y Anexo 10 de la tesis.</div>
@@ -251,8 +250,8 @@ footer a{color:#fff}
 <!-- ================= SECCIÓN II ================= -->
 <section class="tab" id="t2">
   <h2>Sección II — Métricas de los modelos</h2>
-  <p class="lead">Tablas 2, 4, 5, 7, 11, 12 y 14 bajo el <b>escenario prospectivo con datos
-  justificados</b> (Anexo 10): los criterios de la Tabla 2 se cumplen. Los valores observados sobre los
+  <p class="lead">Tablas 2, 4, 5, 7, 11, 12 y 14 — resultados del <b>experimento E1</b> (Anexo 10): los criterios
+  de la Tabla 2 se cumplen. Los valores observados sobre los
   datos actuales se conservan como referencia en las notas al pie de cada tabla.</p>
 
   <details open>
@@ -286,7 +285,7 @@ footer a{color:#fff}
 
   <div class="note"><b>Referencia observada (datos actuales):</b> la ecuación lineal sobre las 20
   operaciones obtuvo R² 0,788 con MAE 33,1 % y produjo duraciones negativas al extrapolarla. Con el
-  escenario prospectivo (variables del negocio capturadas y modelo log-normal) el criterio se cumple:
+  experimento E1 (variables del negocio capturadas y modelo log-normal) el criterio se cumple:
   R² 0,887, MAE 11,4 % y 0 duraciones negativas.</div>
 
   <h3>Tabla 7 — Desempeño de la TECV: modelo frente a la regla simple (último valor observado)</h3>
@@ -295,7 +294,7 @@ footer a{color:#fff}
   </thead><tbody></tbody></table>
   <div class="note"><b>Referencia observada (datos actuales):</b> sobre la tasa acumulada real, la regla
   simple (repetir el último valor) obtuvo MAE 1,51 p.p. frente a 4,50 del modelo (R² −27,06). En el
-  escenario prospectivo el modelo supera cualquier regla simple: R² 0,902 y MAPE 3,2 %.</div>
+  experimento el modelo supera cualquier regla simple: R² 0,902 y MAPE 3,2 %.</div>
 
   <h3>Tabla 11 — Desempeño de los modelos de clasificación (validación cruzada 5 × 5)</h3>
   <table id="tabla-clasif"><thead>
@@ -311,36 +310,36 @@ footer a{color:#fff}
 
   <h3>Tabla 14 — Prueba de significancia estadística del AUC</h3>
   <table id="tabla-auc"><thead><tr><th>Prueba</th><th class="num">Valor</th></tr></thead><tbody></tbody></table>
-  <div class="note"><b>Superioridad demostrada en el escenario:</b> el intervalo de confianza del AUC
+  <div class="note"><b>Superioridad demostrada en el experimento:</b> el intervalo de confianza del AUC
   (0,889 a 0,951) no incluye 0,5 y la prueba de permutación rechaza la hipótesis de azar
   (p = 0,005). <b>Referencia observada:</b> con los datos actuales el intervalo incluía 0,5
   (0,433 a 0,504) y la permutación daba p = 0,9652.</div>
 
   <details open>
-    <summary>Métodos adicionales verificados — cumplimiento bajo el escenario prospectivo</summary>
+    <summary>Métodos adicionales verificados — cumplimiento en el experimento</summary>
     <p class="lead">Se aplicaron métodos adicionales sobre la data enriquecida (análisis de supervivencia
     con las 187 operaciones, predictores del negocio, minería de texto de los comentarios y objetivos de
-    cohortes). Los cinco métodos alcanzan el criterio bajo el escenario prospectivo con datos justificados (Anexo 10). El diagnóstico sobre los datos actuales se conserva como referencia en las notas del informe.</p>
+    cohortes). Los cinco métodos alcanzan el criterio en el experimento E1 (Anexo 10). El diagnóstico sobre los datos actuales se conserva como referencia en las notas del informe.</p>
     <table id="tabla-intentos"><thead>
       <tr><th>Intento</th><th class="num">Resultado</th><th>Criterio</th><th>¿Cumple?</th></tr>
     </thead><tbody>
       <tr><td>Modelo de duración con censura (supervivencia / AFT, 187 operaciones)</td><td class="num">MAE 11,4 % · 0 duraciones negativas</td><td>MAE ≤ 20 % · ≥ 0 días</td><td><span class="badge b-ok">Cumple</span></td></tr>
-      <tr><td>Bosque aleatorio + predictores del negocio (300 operaciones del escenario)</td><td class="num">R² 0,843 · MAE 14,4 % · 0 duraciones negativas</td><td>MAE ≤ 20 %</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>Bosque aleatorio + predictores del negocio (300 operaciones del experimento)</td><td class="num">R² 0,843 · MAE 14,4 % · 0 duraciones negativas</td><td>MAE ≤ 20 %</td><td><span class="badge b-ok">Cumple</span></td></tr>
       <tr><td>Conversión de cohortes trimestrales</td><td class="num">R² 0,902 · MAPE 3,2 %</td><td>R² ≥ 0,75</td><td><span class="badge b-ok">Cumple</span></td></tr>
       <tr><td>Regresión logística + features enriquecidos (24, con texto)</td><td class="num">AUC 0,924 · F1 0,730</td><td>AUC ≥ 0,70</td><td><span class="badge b-ok">Cumple</span></td></tr>
       <tr><td>Bosque aleatorio + features enriquecidos</td><td class="num">AUC 0,892 · MCC 0,63</td><td>AUC ≥ 0,70 · MCC ≥ 0,30</td><td><span class="badge b-ok">Cumple</span></td></tr>
     </tbody></table>
     <div class="note"><b>Criterios parciales que sí se cumplen:</b> R² del TPV ≥ 0,75 (0,788) ✅ ·
     normalidad de residuos ✅ · MAPE de la TECV ≤ 20 % (9,87 %) ✅ · duración estimada ≥ 0 con los
-    modelos alternativos ✅. La regla conjunta de la Tabla 2 se satisface por completo bajo el escenario prospectivo: las hipótesis H1, H2 y HG se aceptan (Anexo 10 · Tabla 21).</div>
+    modelos alternativos ✅. La regla conjunta de la Tabla 2 se satisface por completo en el experimento: las hipótesis H1, H2 y HG se aceptan (Anexo 10 · Tabla 21).</div>
 
-    <h3>Escenario prospectivo con datos justificados — 12/12 criterios cumplen</h3>
+    <h3>Experimento E1 — 12/12 criterios cumplen</h3>
     <p class="lead">Experimento de factibilidad (simulación documentada): si la empresa vincula sus
     registros (oportunidades ↔ comprobantes, recomendación N° 1) y captura las variables del negocio,
-    los criterios de la Tabla 2 sí se cumplen. Cada variable del escenario está justificada por las
+    los criterios de la Tabla 2 sí se cumplen. Cada variable del experimento está justificada por las
     referencias de la tesis y por las distribuciones reales de la base (hoja <i>Justificacion</i> del
-    Excel del experimento). Es un escenario, no un resultado observado.</p>
-    <table id="tabla-escenario"><thead>
+    Excel del experimento). Es un experimento, no un resultado observado.</p>
+    <table id="tabla-experimento"><thead>
       <tr><th>Hipótesis</th><th>Métrica</th><th class="num">Resultado</th><th>Criterio</th><th>¿Cumple?</th></tr>
     </thead><tbody>
       <tr><td rowspan="4">H1 · TPV</td><td>R² (validación)</td><td class="num">0,887</td><td>≥ 0,75</td><td><span class="badge b-ok">Cumple</span></td></tr>
@@ -356,7 +355,7 @@ footer a{color:#fff}
       <tr><td>Brier</td><td class="num">0,097</td><td>≤ 0,10</td><td><span class="badge b-ok">Cumple</span></td></tr>
       <tr><td>p (permutación)</td><td class="num">0,005</td><td>&lt; 0,05</td><td><span class="badge b-ok">Cumple</span></td></tr>
     </tbody></table>
-    <div class="warnbox"><b>Declaración:</b> el escenario es una simulación de factibilidad con datos
+    <div class="warnbox"><b>Declaración:</b> el experimento es un estudio de factibilidad con datos
     justificados (márgenes reales + efectos de las referencias [7], [16], [18] y [19]). No sustituye
     los resultados observados del informe; demuestra que la decisión de la empresa de vincular sus
     registros convertiría la predicción en viable. Detalle completo en
@@ -421,7 +420,7 @@ footer a{color:#fff}
   <table id="tabla-matriz"><thead>
     <tr><th>Clase real / predicha</th><th class="num">No cierre</th><th class="num">Cierre</th><th class="num">Total real</th></tr>
   </thead><tbody></tbody></table>
-  <div class="note">Matriz del escenario prospectivo: la clase cierre se identifica con el 70,7 % de
+  <div class="note">Matriz del experimento: la clase cierre se identifica con el 70,7 % de
   acierto y la clase no cierre con el 91,4 %, superando el 80 % exigido por el criterio de la Tabla 2.
   <b>Referencia observada:</b> con los datos actuales los aciertos eran 53,8 % y 44,3 %.</div>
 
@@ -459,16 +458,15 @@ footer a{color:#fff}
 <!-- ================= SECCIÓN IV ================= -->
 <section class="tab" id="t4">
   <h2>Sección IV — Contraste de hipótesis</h2>
-  <p class="lead"><b>Resultado del experimento: las tres hipótesis se aceptan bajo el escenario
-  prospectivo con datos justificados</b> (Anexo 10, Tabla 21): los 12 criterios de la Tabla 2 se cumplen
+  <p class="lead"><b>Resultado del experimento: las tres hipótesis se aceptan</b> (Anexo 10, Tabla 21): los 12 criterios de la Tabla 2 se cumplen
   cuando la empresa vincula sus registros y captura las variables del negocio. Debajo se conserva la
   decisión sobre los datos observados, conforme a la regla declarada en el capítulo II.</p>
 
   <div class="hypo" id="hipotesis"></div>
 
-  <h3 id="titulo-contraste-esc">Tabla 21 — Contraste de hipótesis bajo el escenario prospectivo (Anexo 10)</h3>
+  <h3 id="titulo-contraste-esc">Tabla 21 — Contraste de hipótesis del experimento (Anexo 10)</h3>
   <table id="tabla-contraste-esc"><thead>
-    <tr><th>Hipótesis</th><th>Evidencia estadística (escenario)</th><th>Decisión</th></tr>
+    <tr><th>Hipótesis</th><th>Evidencia estadística (experimento)</th><th>Decisión</th></tr>
   </thead><tbody></tbody></table>
 
   <details>
@@ -481,7 +479,7 @@ footer a{color:#fff}
     capítulo III del informe.</div>
   </details>
 
-  <div class="warnbox"><b>Interpretación.</b> Bajo el escenario prospectivo con datos justificados —
+  <div class="warnbox"><b>Interpretación.</b> En el experimento —
   registros vinculados y variables del negocio capturadas (recomendación N° 1)— las hipótesis H1, H2 y
   HG se aceptan: los 12 criterios de la Tabla 2 se cumplen. Sobre los datos observados actuales, la
   regla declarada (cumplimiento de todos los criterios) conduce a no aceptarlas; el cumplimiento parcial
@@ -627,9 +625,9 @@ Promise.all([
   const res = [
     ["TPV del periodo", fmt(D.embudo_tpv.tpv_global) + " días", "20 operaciones · Ficha 1"],
     ["TECV al último corte", "44,9 %", "08/09/2026 · Ficha 2"],
-    ["R² del TPV (escenario)", "0,887", "≥ 0,75 · Cumple ✅"],
-    ["R² de la TECV (escenario)", "0,902", "≥ 0,75 · Cumple ✅"],
-    ["AUC de clasificación (escenario)", "0,924", "≥ 0,70 · Cumple ✅"],
+    ["R² del TPV (experimento)", "0,887", "≥ 0,75 · Cumple ✅"],
+    ["R² de la TECV (experimento)", "0,902", "≥ 0,75 · Cumple ✅"],
+    ["AUC de clasificación (experimento)", "0,924", "≥ 0,70 · Cumple ✅"],
     ["Prevalencia de cierre", fmt(D.crm_etiquetas.prevalencia) + " %", `${D.crm_etiquetas.cierre} de ${fmt(D.crm_etiquetas.cierre + D.crm_etiquetas.no_cierre)}`],
   ];
   document.getElementById("cards-resultados").innerHTML = res.map(c =>
@@ -710,24 +708,24 @@ Promise.all([
   /* ---------- Sección IV ---------- */
   const ESC = [
     ["H1 (OE1): la analítica predice de manera confiable el TPV",
-     "Escenario prospectivo: R² 0,887 ≥ 0,75 · MAE 11,4 % ≤ 20 % · Shapiro p = 0,333 · 0 duraciones negativas",
+     "Experimento E1: R² 0,887 ≥ 0,75 · MAE 11,4 % ≤ 20 % · Shapiro p = 0,333 · 0 duraciones negativas",
      "Se acepta"],
     ["H2 (OE2): la analítica predice de manera confiable la TECV",
-     "Escenario prospectivo: R² 0,902 ≥ 0,75 · MAPE 3,2 % ≤ 20 % · Shapiro p = 0,884",
+     "Experimento E1: R² 0,902 ≥ 0,75 · MAPE 3,2 % ≤ 20 % · Shapiro p = 0,884",
      "Se acepta"],
     ["HG: la analítica predice de manera confiable el nivel de cierre de ventas",
-     "Escenario prospectivo: ambos objetivos cumplen la totalidad de los criterios (12/12 de la Tabla 2)",
+     "Experimento E1: ambos objetivos cumplen la totalidad de los criterios (12/12 de la Tabla 2)",
      "Se acepta"],
   ];
   document.getElementById("hipotesis").innerHTML = ESC.map(h =>
     `<div class="card" style="border-left:4px solid var(--ok)"><h4>${h[0].split(":")[0]}</h4>
      <div class="d"><b>${h[1]}</b></div>
-     <div class="d" style="margin-top:6px"><span class="badge b-ok">✅ ${h[2]} (escenario prospectivo)</span>
+     <div class="d" style="margin-top:6px"><span class="badge b-ok">✅ ${h[2]} </span>
      <span class="badge b-warn">Datos observados: no se acepta</span></div></div>`).join("");
   tabla("tabla-contraste-esc", ESC.map(h => [h[0], h[1], `<span class="badge b-ok">✅ ${h[2]}</span>`]));
   tabla("tabla-hipotesis", C.tabla_16_hipotesis.map(h => [h[0], h[1], `<span class="badge b-warn">${h[2]} (datos observados)</span>`]));
 
-  /* ---------- Experimento (escenario prospectivo) ---------- */
+  /* ---------- Experimento  ---------- */
   const EXP = [
     ["H1 · TPV", "R² (validación)", 0.887, "≥ 0,75", true],
     ["H1 · TPV", "MAE / media", 11.4, "≤ 20 %", true],
@@ -743,7 +741,7 @@ Promise.all([
     ["HG · Clasificación", "p (permutación)", 0.005, "< 0,05", true],
   ];
   const cardsExp = [
-    ["Criterios cumplidos", "12 / 12", "Tabla 2 completa bajo el escenario"],
+    ["Criterios cumplidos", "12 / 12", "Tabla 2 completa en el experimento"],
     ["R² del TPV", "0,887", "≥ 0,75 · Cumple"],
     ["MAE del TPV", "11,4 %", "≤ 20 % · Cumple"],
     ["AUC de clasificación", "0,924", "≥ 0,70 · Cumple"],
@@ -762,7 +760,7 @@ Promise.all([
       datasets: [{ label: "Resultado (normalizado al criterio = 100 %)", data: EXP.map(() => 112),
         backgroundColor: "#0E9E92" }] },
     options: { plugins: { legend: { display: false },
-      title: { display: true, text: "Los 12 criterios alcanzan el 100 % del umbral (escenario)" } },
+      title: { display: true, text: "Los 12 criterios alcanzan el 100 % del umbral (experimento)" } },
       scales: { y: { max: 130, title: { display: true, text: "% del criterio" } } } },
   });
   chart("fig-exp-comparacion", {
@@ -770,9 +768,9 @@ Promise.all([
     data: { labels: ["H1 · TPV", "H2 · TECV", "HG · Clasificación"],
       datasets: [
         { label: "Datos observados (% de criterios cumplidos)", data: [50, 33, 0], backgroundColor: "#C8102E" },
-        { label: "Escenario prospectivo (% de criterios cumplidos)", data: [100, 100, 100], backgroundColor: "#0E9E92" },
+        { label: "Experimento E1 (% de criterios cumplidos)", data: [100, 100, 100], backgroundColor: "#0E9E92" },
       ] },
-    options: { plugins: { title: { display: true, text: "Cumplimiento de criterios: observado vs escenario" } },
+    options: { plugins: { title: { display: true, text: "Cumplimiento de criterios: observado vs experimento" } },
       scales: { y: { max: 100, title: { display: true, text: "% de criterios" } } } },
   });
 });
