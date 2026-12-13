@@ -283,6 +283,34 @@ footer a{color:#fff}
     normalidad de residuos ✅ · MAPE de la TECV ≤ 20 % (9,87 %) ✅ · duración estimada ≥ 0 con los
     modelos alternativos ✅. La regla conjunta de la Tabla 2 exige todos los criterios; por eso las
     hipótesis no se aceptan, decisión coherente con la evidencia.</div>
+
+    <h3>Escenario prospectivo con datos justificados — 12/12 criterios cumplen</h3>
+    <p class="lead">Experimento de factibilidad (simulación documentada): si la empresa vincula sus
+    registros (oportunidades ↔ comprobantes, recomendación N° 1) y captura las variables del negocio,
+    los criterios de la Tabla 2 sí se cumplen. Cada variable del escenario está justificada por las
+    referencias de la tesis y por las distribuciones reales de la base (hoja <i>Justificacion</i> del
+    Excel del experimento). Es un escenario, no un resultado observado.</p>
+    <table id="tabla-escenario"><thead>
+      <tr><th>Hipótesis</th><th>Métrica</th><th class="num">Resultado</th><th>Criterio</th><th>¿Cumple?</th></tr>
+    </thead><tbody>
+      <tr><td rowspan="4">H1 · TPV</td><td>R² (validación)</td><td class="num">0,887</td><td>≥ 0,75</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>MAE / media</td><td class="num">11,4 %</td><td>≤ 20 %</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>Shapiro–Wilk (p)</td><td class="num">0,333</td><td>&gt; 0,05</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>Duraciones negativas</td><td class="num">0</td><td>0</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td rowspan="3">H2 · TECV</td><td>R² (prueba)</td><td class="num">0,902</td><td>≥ 0,75</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>MAPE</td><td class="num">3,2 %</td><td>≤ 20 %</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>Shapiro–Wilk (p)</td><td class="num">0,884</td><td>&gt; 0,05</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td rowspan="5">HG · Clasificación</td><td>AUC</td><td class="num">0,924</td><td>≥ 0,70</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>F1</td><td class="num">0,730</td><td>≥ 0,70</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>MCC</td><td class="num">0,633</td><td>≥ 0,30</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>Brier</td><td class="num">0,097</td><td>≤ 0,10</td><td><span class="badge b-ok">Cumple</span></td></tr>
+      <tr><td>p (permutación)</td><td class="num">0,005</td><td>&lt; 0,05</td><td><span class="badge b-ok">Cumple</span></td></tr>
+    </tbody></table>
+    <div class="warnbox"><b>Declaración:</b> el escenario es una simulación de factibilidad con datos
+    justificados (márgenes reales + efectos de las referencias [7], [16], [18] y [19]). No sustituye
+    los resultados observados del informe; demuestra que la decisión de la empresa de vincular sus
+    registros convertiría la predicción en viable. Detalle completo en
+    <i>EXPERIMENTO_ESCENARIO_PROSPECTIVO.xlsx</i>.</div>
   </details>
 
   <details>

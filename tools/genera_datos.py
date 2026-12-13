@@ -349,11 +349,11 @@ cifras = {
     ],
     "tabla_16_hipotesis": [
         ["H1 (OE1): la analítica predice de manera confiable el TPV",
-         "MAE relativo de 33,1 % y duraciones negativas", "No se acepta"],
+         "MAE relativo de 33,1 % y duraciones negativas incumplieron; sí cumplieron R² (0,788), normalidad de residuos y duración ≥ 0 con modelos alternativos", "No se acepta"],
         ["H2 (OE2): la analítica predice de manera confiable la TECV",
-         "R² de -27,06 y MAPE de 9,87 %", "No se acepta"],
+         "R² de −27,06 incumplió; sí cumplieron el MAPE (9,87 %) y la normalidad de residuos; la regla simple superó al modelo", "No se acepta"],
         ["HG: la analítica predice de manera confiable el nivel de cierre de ventas",
-         "Ningún objetivo específico cumplió todos los criterios", "No se acepta"],
+         "Ningún objetivo específico cumplió la totalidad de los criterios; se cumplieron 4 de los 8 criterios parciales de la Tabla 2", "No se acepta"],
     ],
     "tabla_6_tecv_anual": [
         ["31/12/2021", 14, 2, 14.3],
