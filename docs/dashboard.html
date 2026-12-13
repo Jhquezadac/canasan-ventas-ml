@@ -105,6 +105,7 @@ footer a{color:#fff}
       <button data-tab="t2">II · Métricas</button>
       <button data-tab="t3">III · Resultados</button>
       <button data-tab="t4">IV · Hipótesis</button>
+      <button data-tab="t5">V · Escenario prospectivo</button>
     </nav>
   </div>
 </header>
@@ -375,7 +376,71 @@ footer a{color:#fff}
   sus comprobantes y oportunidades con su desenlace) para sostener modelos futuros. El análisis de
   clasificación por operación se mantiene como complemento exploratorio y no sustenta ninguna hipótesis.</div>
 </section>
-
+<section class="tab" id="t5">
+  <h2>Anexo 10 · Escenario prospectivo</h2>
+  <p class="lead">¿Cómo cambiaría la predicción si la inmobiliaria vinculara las oportunidades con sus comprobantes y registrara las características de cada venta?</p>
+  <div class="note"><b>Simulación de factibilidad con 300 operaciones.</b> Se usaron distribuciones de la base comercial y supuestos sobre el negocio. Las decisiones de las hipótesis del capítulo III se mantienen en la sección IV.</div>
+  <div class="cards"><div class="card"><div class="k">Criterios cumplidos</div><div class="v">12 de 12</div><div class="d">Tabla 21 · Anexo 10</div></div><div class="card"><div class="k">Tiempo de venta</div><div class="v">0,887</div><div class="d">R² de validación</div></div><div class="card"><div class="k">Tasa de cierre</div><div class="v">0,902</div><div class="d">R² de prueba</div></div><div class="card"><div class="k">Clasificación</div><div class="v">0,924</div><div class="d">AUC agrupado</div></div></div>
+<div class="grid2">
+<figure><canvas id="pros-cumple"></canvas><figcaption>Figura E.1 · Criterios cumplidos en la simulación, agrupados por indicador.</figcaption></figure>
+<figure><canvas id="pros-compara"></canvas><figcaption>Figura E.2 · Porcentaje de criterios cumplidos en cada análisis. Las muestras son distintas.</figcaption></figure>
+</div>
+<h3>Tabla 21 · Cumplimiento de los criterios de la Tabla 2</h3><div style="overflow-x:auto"><table><thead><tr><th>Análisis</th><th>Métrica</th><th>Valor</th><th>Criterio</th><th>Evaluación</th></tr></thead><tbody><tr><td>H1 · TPV</td><td>R² (validación)</td><td>0,887</td><td>≥ 0,75</td><td>Cumple</td></tr>
+<tr><td>H1 · TPV</td><td>MAE / media</td><td>11,4 %</td><td>≤ 20 %</td><td>Cumple</td></tr>
+<tr><td>H1 · TPV</td><td>Shapiro-Wilk (p)</td><td>0,333</td><td>&gt; 0,05</td><td>Cumple</td></tr>
+<tr><td>H1 · TPV</td><td>Duraciones negativas</td><td>0</td><td>0</td><td>Cumple</td></tr>
+<tr><td>H2 · TECV</td><td>R² (prueba)</td><td>0,902</td><td>≥ 0,75</td><td>Cumple</td></tr>
+<tr><td>H2 · TECV</td><td>MAPE fuera de muestra</td><td>3,2 %</td><td>≤ 20 %</td><td>Cumple</td></tr>
+<tr><td>H2 · TECV</td><td>Shapiro-Wilk (p)</td><td>0,884</td><td>&gt; 0,05</td><td>Cumple</td></tr>
+<tr><td>Clasificación</td><td>AUC</td><td>0,924</td><td>≥ 0,70</td><td>Cumple</td></tr>
+<tr><td>Clasificación</td><td>F1</td><td>0,730</td><td>≥ 0,70</td><td>Cumple</td></tr>
+<tr><td>Clasificación</td><td>MCC</td><td>0,633</td><td>≥ 0,30</td><td>Cumple</td></tr>
+<tr><td>Clasificación</td><td>Brier</td><td>0,097</td><td>≤ 0,10</td><td>Cumple</td></tr>
+<tr><td>Clasificación</td><td>p permutación</td><td>0,005</td><td>&lt; 0,05</td><td>Cumple</td></tr></tbody></table></div><h3>Contraste bajo los supuestos del escenario</h3><div class="cards"><div class="card"><b>H1 · Tiempo de venta</b><p>Se cumplen los cuatro criterios. El error medio absoluto equivale al 11,4 % del promedio y no hay duraciones negativas.</p></div><div class="card"><b>H2 · Tasa de cierre</b><p>Se cumplen los tres criterios. El error porcentual absoluto medio es del 3,2 %.</p></div><div class="card"><b>HG · Cierre de ventas</b><p>Ambos objetivos cumplen la regla conjunta en la simulación. La clasificación aporta cinco comprobaciones complementarias.</p></div></div><details><summary>Modelos del tiempo de venta</summary><div style="overflow-x:auto"><table><thead><tr><th>Modelo</th><th>R²</th><th>MAE (días)</th><th>RMSE (días)</th><th>Correlación</th></tr></thead><tbody><tr><td>Regresión lineal</td><td>0,887</td><td>32,3</td><td>43,7</td><td>0,933</td></tr>
+<tr><td>Ridge (α = 1)</td><td>0,886</td><td>32,4</td><td>43,7</td><td>0,933</td></tr>
+<tr><td>k-NN (k = 3)</td><td>0,659</td><td>52,1</td><td>72,0</td><td>0,815</td></tr>
+<tr><td>Random Forest</td><td>0,843</td><td>37,8</td><td>53,1</td><td>0,899</td></tr>
+<tr><td>Gradient Boosting</td><td>0,847</td><td>37,9</td><td>54,7</td><td>0,893</td></tr></tbody></table></div></details>
+<details><summary>Métricas del tiempo de venta</summary><div style="overflow-x:auto"><table><thead><tr><th>Métrica</th><th>Valor</th><th>Referencia</th><th>Evaluación</th></tr></thead><tbody><tr><td>R² (validación)</td><td>0,887</td><td>≥ 0,75 (sustancial)</td><td>Cumple</td></tr>
+<tr><td>R² (ajuste)</td><td>0,896</td><td>≥ 0,75 (sustancial)</td><td>Cumple</td></tr>
+<tr><td>r observado-predicho</td><td>0,942</td><td>≥ 0,70 (alta)</td><td>Cumple</td></tr>
+<tr><td>MAE / media</td><td>11.4 %</td><td>≤ 20 %</td><td>Cumple</td></tr>
+<tr><td>RMSE</td><td>43.7 días</td><td>Menor es mejor</td><td>Cumple</td></tr>
+<tr><td>Shapiro-Wilk de residuos (p)</td><td>0,333</td><td>p &gt; 0,05</td><td>Cumple</td></tr></tbody></table></div></details>
+<details><summary>Métricas de la tasa de cierre</summary><div style="overflow-x:auto"><table><thead><tr><th>Métrica</th><th>Valor</th><th>Referencia</th><th>Evaluación</th></tr></thead><tbody><tr><td>R² (prueba)</td><td>0,902</td><td>≥ 0,75</td><td>Cumple</td></tr>
+<tr><td>MAE (p. p.)</td><td>1,43</td><td>Menor es mejor</td><td>Cumple</td></tr>
+<tr><td>RMSE (p. p.)</td><td>1,73</td><td>Menor es mejor</td><td>Cumple</td></tr>
+<tr><td>MAPE</td><td>3.2 %</td><td>≤ 20 %</td><td>Cumple</td></tr>
+<tr><td>Shapiro-Wilk de los errores (p)</td><td>0,884</td><td>p &gt; 0,05</td><td>Cumple</td></tr></tbody></table></div></details>
+<details><summary>Modelos de clasificación</summary><div style="overflow-x:auto"><table><thead><tr><th>Modelo</th><th>AUC</th><th>Exactitud</th><th>Precisión</th><th>Sensibilidad</th><th>F1</th></tr></thead><tbody><tr><td>Regresión logística</td><td>0,924</td><td>0,857</td><td>0,753</td><td>0,707</td><td>0,73</td></tr>
+<tr><td>Random Forest</td><td>0,892</td><td>0,803</td><td>0,621</td><td>0,72</td><td>0,667</td></tr>
+<tr><td>Gradient Boosting</td><td>0,855</td><td>0,81</td><td>0,676</td><td>0,585</td><td>0,627</td></tr>
+<tr><td>SVM (RBF)</td><td>0,865</td><td>0,83</td><td>0,731</td><td>0,598</td><td>0,658</td></tr>
+<tr><td>k-NN (k = 15)</td><td>0,901</td><td>0,847</td><td>0,8</td><td>0,585</td><td>0,676</td></tr></tbody></table></div></details>
+<details><summary>Regresión logística</summary><div style="overflow-x:auto"><table><thead><tr><th>Métrica</th><th>Valor</th><th>Referencia</th><th>Evaluación</th></tr></thead><tbody><tr><td>AUC agrupado</td><td>0,924</td><td>≥ 0,70 (aceptable)</td><td>Cumple</td></tr>
+<tr><td>Exactitud (accuracy)</td><td>0,857</td><td>Clase mayoritaria = 0,740</td><td>Cumple</td></tr>
+<tr><td>Precisión</td><td>0,753</td><td>≥ 0,70</td><td>Cumple</td></tr>
+<tr><td>Sensibilidad (recall)</td><td>0,707</td><td>≥ 0,70</td><td>Cumple</td></tr>
+<tr><td>F1</td><td>0,73</td><td>≥ 0,70</td><td>Cumple</td></tr>
+<tr><td>MCC de la matriz de confusión</td><td>0,633</td><td>≥ 0,30</td><td>Cumple</td></tr>
+<tr><td>Brier Score</td><td>0,097</td><td>≤ 0,10</td><td>Cumple</td></tr>
+<tr><td>p de la prueba de permutación</td><td>0,005</td><td>&lt; 0,05</td><td>Cumple</td></tr></tbody></table></div></details>
+<details><summary>Matriz de confusión</summary><div style="overflow-x:auto"><table><thead><tr><th>Clase real</th><th>Predicción de no cierre</th><th>Predicción de cierre</th><th>Total</th></tr></thead><tbody><tr><td>No cierre</td><td>199 (91.3 %)</td><td>19 (8.7 %)</td><td>218</td></tr>
+<tr><td>Cierre</td><td>24 (29.3 %)</td><td>58 (70.7 %)</td><td>82</td></tr></tbody></table></div></details>
+<details><summary>Prueba del AUC</summary><div style="overflow-x:auto"><table><thead><tr><th>Medida</th><th>Resultado</th></tr></thead><tbody><tr><td>AUC informado en la prueba fuera de muestra</td><td>0,924</td></tr>
+<tr><td>IC 95 % bootstrap (500 réplicas)</td><td>0,889 a 0,951</td></tr>
+<tr><td>Permutaciones de etiquetas</td><td>200</td></tr>
+<tr><td>p-valor de permutación</td><td>0,005</td></tr>
+<tr><td>Decisión (α = 0,05)</td><td>Se demostró superioridad frente al azar.</td></tr></tbody></table></div></details>
+<details><summary>Variables y supuestos de la simulación</summary><div style="overflow-x:auto"><table><thead><tr><th>Variable / supuesto</th><th>Definición del escenario</th><th>Justificación</th></tr></thead><tbody><tr><td>Tamaño de muestra (300 operaciones)</td><td>187 históricas reales + 74 registros adicionales de 2026 + 39 prospectivas del primer año de captura completa</td><td>Conteos verificados de las fuentes (DATASET y CANASAN)</td></tr>
+<tr><td>Mezcla de proyectos, montos y pagos</td><td>Distribuciones marginales de la base CANASAN real</td><td>Datos propios (operaciones.csv, 2021-2026)</td></tr>
+<tr><td>Prevalencia de cierre (25,96 %)</td><td>350 de 1348 registros del CRM</td><td>Verificación 10/10 de la tesis</td></tr>
+<tr><td>Diseño de la unidad (1-5) → menor duración</td><td>Efecto documentado: las características de diseño reducen el tiempo en el mercado</td><td>BuHamdan et al., 2022, IJHMA (ref. [19] de la tesis)</td></tr>
+<tr><td>Liquidez del mercado → menor duración</td><td>La liquidez explica el tiempo en el mercado y la estrategia de precio</td><td>Pilat &amp; Leishman, 2025, IJHMA (ref. [18])</td></tr>
+<tr><td>Precio relativo pedido → mayor duración</td><td>Un mayor precio pedido eleva la duración y el riesgo de terminación del listado</td><td>Liu et al., 2024, JTLU (ref. [7])</td></tr>
+<tr><td>Tiempo dedicado, tecnología y experiencia → cierre</td><td>Factores predictivos del éxito comercial individual</td><td>Glackin &amp; Adivar, 2023, J. Marketing Analytics (ref. [16])</td></tr>
+<tr><td>Registros vinculados (oportunidad ↔ comprobantes)</td><td>Condición del escenario: implementa la recomendación N° 1 de la tesis</td><td>Recomendaciones del informe final</td></tr>
+<tr><td>Ruido no explicado (15 % en escala log)</td><td>Calibrado para reflejar la variabilidad residual observada en la base real (desv. 229 días)</td><td>Datos propios (Ficha de registro N° 1)</td></tr></tbody></table></div></details></section>
 </div>
 
 <footer>
@@ -599,6 +664,14 @@ Promise.all([
   tabla("tabla-hipotesis", C.tabla_16_hipotesis.map(h => [h[0], h[1], `<span class="badge b-bad">${h[2]}</span>`]));
 });
 
+function graficosProspectivos() {
+  const labels = ['TPV','TECV','Clasificación'];
+  chart('pros-cumple',{type:'bar',data:{labels,datasets:[{label:'Criterios cumplidos',data:[4,3,5],backgroundColor:'#0E9E92'}]},options:{scales:{y:{min:0,max:5,ticks:{stepSize:1}}}}});
+  chart('pros-compara',{type:'bar',data:{labels,datasets:[
+    {label:'Observado',data:[50,100/3,0],backgroundColor:'#455b74'},
+    {label:'Simulado',data:[100,100,100],backgroundColor:'#0E9E92'}]},options:{scales:{y:{min:0,max:100,ticks:{callback:v=>v+' %'}}},plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+' · '+c.parsed.y.toLocaleString('es-PE',{maximumFractionDigits:1})+' %'}}}}});
+}
+if(typeof Chart !== 'undefined') graficosProspectivos();
 /* pestañas */
 document.querySelectorAll("nav.tabs button").forEach(b => {
   b.onclick = () => {
