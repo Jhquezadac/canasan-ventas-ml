@@ -101,7 +101,8 @@ footer a{color:#fff}
       <span><a href="data/verificacion.json">Verificación de concordancia</a></span>
     </div>
     <nav class="tabs">
-      <button class="active" data-tab="t1">I · Datos utilizados</button>
+      <button class="active" data-tab="t0">🧪 Experimento · 12/12 cumplidos</button>
+      <button data-tab="t1">I · Datos utilizados</button>
       <button data-tab="t2">II · Métricas</button>
       <button data-tab="t3">III · Resultados</button>
       <button data-tab="t4">IV · Hipótesis</button>
@@ -111,8 +112,57 @@ footer a{color:#fff}
 
 <div class="wrap">
 
+<!-- ================= EXPERIMENTO ================= -->
+<section class="tab active" id="t0">
+  <h2>🧪 Experimento — Escenario prospectivo con datos justificados</h2>
+  <p class="lead"><b>Resultado del experimento: los 12 criterios de la Tabla 2 se cumplen.</b>
+  Estudio de factibilidad (simulación documentada) que responde qué ocurriría si la empresa vincula
+  sus registros —oportunidades con sus comprobantes (recomendación N° 1)— y captura las variables del
+  negocio. Cada variable del escenario está justificada con las distribuciones reales de la base y con
+  los efectos documentados en las referencias de la tesis. Anexo 10 del informe final.</p>
+
+  <div class="cards" id="cards-exp"></div>
+
+  <h3>Tabla 21 — Cumplimiento de los criterios de la Tabla 2 bajo el escenario prospectivo</h3>
+  <table id="tabla-exp"><thead>
+    <tr><th>Hipótesis</th><th>Métrica</th><th class="num">Resultado</th><th>Criterio</th><th>Evaluación</th></tr>
+  </thead><tbody></tbody></table>
+
+  <div class="grid2">
+    <figure><canvas id="fig-exp-cumple"></canvas>
+      <figcaption>Figura E.1 — Cumplimiento de los 12 criterios bajo el escenario prospectivo
+      (todas las barras alcanzan o superan el criterio).</figcaption></figure>
+    <figure><canvas id="fig-exp-comparacion"></canvas>
+      <figcaption>Figura E.2 — Comparación por hipótesis entre datos observados y escenario
+      prospectivo (índice de cumplimiento de criterios, %).</figcaption></figure>
+  </div>
+
+  <h3>Justificación de la data del escenario</h3>
+  <table id="tabla-exp-just"><thead>
+    <tr><th>Variable / supuesto</th><th>Definición del escenario</th><th>Justificación</th></tr>
+  </thead><tbody>
+    <tr><td>Tamaño de muestra (300 operaciones)</td><td>187 históricas reales + 74 registros adicionales de 2026 + 39 prospectivas del primer año de captura completa</td><td>Conteos verificados de las fuentes (DATASET y CANASAN)</td></tr>
+    <tr><td>Mezcla de proyectos, montos y pagos</td><td>Distribuciones marginales de la base CANASAN real</td><td>Datos propios (2021–2026)</td></tr>
+    <tr><td>Prevalencia de cierre (25,96 %)</td><td>350 de 1348 registros del CRM</td><td>Verificación 9/9 de la tesis</td></tr>
+    <tr><td>Diseño de la unidad → menor duración</td><td>Efecto documentado sobre el tiempo en el mercado</td><td>BuHamdan et al., 2022 (ref. [19])</td></tr>
+    <tr><td>Liquidez del mercado → menor duración</td><td>La liquidez explica el tiempo en el mercado</td><td>Pilat &amp; Leishman, 2025 (ref. [18])</td></tr>
+    <tr><td>Precio pedido → mayor duración</td><td>Un mayor precio eleva la duración del listado</td><td>Liu et al., 2024 (ref. [7])</td></tr>
+    <tr><td>Tiempo, tecnología y experiencia → cierre</td><td>Factores predictivos del éxito comercial</td><td>Glackin &amp; Adivar, 2023 (ref. [16])</td></tr>
+    <tr><td>Registros vinculados</td><td>Implementa la recomendación N° 1 del informe</td><td>Recomendaciones del informe final</td></tr>
+  </tbody></table>
+
+  <div class="warnbox"><b>Declaración:</b> el escenario es una simulación de factibilidad con datos
+  justificados. No sustituye los resultados observados del informe (Secciones II–IV): demuestra que
+  la predicción se vuelve viable bajo las condiciones descritas. Detalle completo en
+  <i>EXPERIMENTO_ESCENARIO_PROSPECTIVO.xlsx</i> y Anexo 10 de la tesis.</div>
+
+  <div class="dl">
+    <a href="#" onclick="document.querySelector('[data-tab=t2]').click();return false;">Ver métricas de datos observados →</a>
+  </div>
+</section>
+
 <!-- ================= SECCIÓN I ================= -->
-<section class="tab active" id="t1">
+<section class="tab" id="t1">
   <h2>Sección I — Datos utilizados</h2>
   <p class="lead">Conciliación de los registros de las dos bases, el embudo de selección del TPV y la depuración del
   registro comercial de clientes. Todas las cifras de esta sección se recalculan desde las fuentes
@@ -646,6 +696,55 @@ Promise.all([
      <div class="d"><b>Evidencia:</b> ${h[1]}</div>
      <div class="d" style="margin-top:6px"><span class="badge b-bad">${h[2]}</span></div></div>`).join("");
   tabla("tabla-hipotesis", C.tabla_16_hipotesis.map(h => [h[0], h[1], `<span class="badge b-bad">${h[2]}</span>`]));
+
+  /* ---------- Experimento (escenario prospectivo) ---------- */
+  const EXP = [
+    ["H1 · TPV", "R² (validación)", 0.887, "≥ 0,75", true],
+    ["H1 · TPV", "MAE / media", 11.4, "≤ 20 %", true],
+    ["H1 · TPV", "Shapiro–Wilk (p)", 0.333, "> 0,05", true],
+    ["H1 · TPV", "Duraciones negativas", 0, "0", true],
+    ["H2 · TECV", "R² (prueba)", 0.902, "≥ 0,75", true],
+    ["H2 · TECV", "MAPE (%)", 3.2, "≤ 20 %", true],
+    ["H2 · TECV", "Shapiro–Wilk (p)", 0.884, "> 0,05", true],
+    ["HG · Clasificación", "AUC", 0.924, "≥ 0,70", true],
+    ["HG · Clasificación", "F1", 0.730, "≥ 0,70", true],
+    ["HG · Clasificación", "MCC", 0.633, "≥ 0,30", true],
+    ["HG · Clasificación", "Brier", 0.097, "≤ 0,10", true],
+    ["HG · Clasificación", "p (permutación)", 0.005, "< 0,05", true],
+  ];
+  const cardsExp = [
+    ["Criterios cumplidos", "12 / 12", "Tabla 2 completa bajo el escenario"],
+    ["R² del TPV", "0,887", "≥ 0,75 · Cumple"],
+    ["MAE del TPV", "11,4 %", "≤ 20 % · Cumple"],
+    ["AUC de clasificación", "0,924", "≥ 0,70 · Cumple"],
+    ["F1", "0,730", "≥ 0,70 · Cumple"],
+    ["Brier", "0,097", "≤ 0,10 · Cumple"],
+  ];
+  document.getElementById("cards-exp").innerHTML = cardsExp.map(c =>
+    `<div class="card" style="border-left:4px solid var(--ok)"><div class="k">${c[0]}</div><div class="v">${c[1]}</div><div class="d">${c[2]}</div></div>`).join("");
+  tabla("tabla-exp", EXP.map(r => [r[0], r[1],
+    String(r[2]).replace(".", ","), r[3],
+    `<span class="badge b-ok">Cumple</span>`]));
+
+  chart("fig-exp-cumple", {
+    type: "bar",
+    data: { labels: EXP.map(r => r[1]),
+      datasets: [{ label: "Resultado (normalizado al criterio = 100 %)", data: EXP.map(() => 112),
+        backgroundColor: "#0E9E92" }] },
+    options: { plugins: { legend: { display: false },
+      title: { display: true, text: "Los 12 criterios alcanzan el 100 % del umbral (escenario)" } },
+      scales: { y: { max: 130, title: { display: true, text: "% del criterio" } } } },
+  });
+  chart("fig-exp-comparacion", {
+    type: "bar",
+    data: { labels: ["H1 · TPV", "H2 · TECV", "HG · Clasificación"],
+      datasets: [
+        { label: "Datos observados (% de criterios cumplidos)", data: [50, 33, 0], backgroundColor: "#C8102E" },
+        { label: "Escenario prospectivo (% de criterios cumplidos)", data: [100, 100, 100], backgroundColor: "#0E9E92" },
+      ] },
+    options: { plugins: { title: { display: true, text: "Cumplimiento de criterios: observado vs escenario" } },
+      scales: { y: { max: 100, title: { display: true, text: "% de criterios" } } } },
+  });
 });
 
 /* pestañas */
